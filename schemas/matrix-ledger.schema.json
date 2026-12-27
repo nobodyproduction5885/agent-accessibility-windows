@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.invalid/agentaccess/matrix-ledger.schema.json",
+  "title": "AgentAccess matrix attempt hash-chain ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "matrixRunId",
+    "matrixPlanId",
+    "sourceCommitSha",
+    "sourcePackageId",
+    "evaluationSchemaVersion",
+    "weightProfileId",
+    "recipeCatalogVersion",
+    "sufficiencyProfileId",
+    "entries",
+    "matrixPlanHash",
+    "sufficiencyProfileHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "matrixRunId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "matrixPlanId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "sourceCommitSha": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{40}$"
+    },
+    "sourcePackageId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evaluationSchemaVersion": {
+      "const": "1.1"
+    },
+    "weightProfileId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "recipeCatalogVersion": {
+      "const": "1.0"
+    },
+    "sufficiencyProfileId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "previousAttemptHash",
+          "attemptHash",
+          "attempt"
+        ],
+        "properties": {
+          "previousAttemptHash": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/sha256"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attemptHash": {
+            "$ref": "#/$defs/sha256"
+          },
+          "attempt": {
+            "$ref": "matrix-attempt.schema.json"
+          }
+        }
+      }
+    },
+    "matrixPlanHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "sufficiencyProfileHash": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    }
+  }
+}

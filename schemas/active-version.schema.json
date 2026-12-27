@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/active-version.schema.json",
+  "title": "AgentAccess active version record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "productId", "activeVersion", "activePackageId", "activeManifestSha256", "activatedAtUtc", "generation"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "productId": { "const": "AgentAccess" },
+    "activeVersion": { "$ref": "#/$defs/version" },
+    "activePackageId": { "$ref": "#/$defs/id" },
+    "activeManifestSha256": { "$ref": "#/$defs/sha256" },
+    "rollbackVersion": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/version" }] },
+    "rollbackPackageId": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] },
+    "rollbackManifestSha256": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha256" }] },
+    "activatedAtUtc": { "type": "string", "format": "date-time" },
+    "generation": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._-]+$" },
+    "version": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" }
+  }
+}

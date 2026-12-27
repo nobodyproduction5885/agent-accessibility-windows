@@ -1,0 +1,544 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.invalid/agentaccess/matrix-attempt.schema.json",
+  "title": "AgentAccess matrix attempt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "matrixRunId",
+    "attemptId",
+    "recipeId",
+    "applicationAlias",
+    "attemptNumber",
+    "warmup",
+    "status",
+    "finalStage",
+    "startedAtUtc",
+    "completedAtUtc",
+    "attachedToExisting",
+    "ownedTarget",
+    "cleanupSucceeded",
+    "evaluationRunId",
+    "application",
+    "recommendation",
+    "failures",
+    "durationMs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "matrixRunId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "attemptId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "recipeId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "applicationAlias": {
+      "$ref": "#/$defs/alias"
+    },
+    "attemptNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "warmup": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "notRun",
+        "evaluated",
+        "blocked",
+        "failed"
+      ]
+    },
+    "finalStage": {
+      "enum": [
+        "planned",
+        "availability",
+        "activation",
+        "targetSelection",
+        "evaluation",
+        "cleanup",
+        "completed"
+      ]
+    },
+    "startedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attachedToExisting": {
+      "type": "boolean"
+    },
+    "ownedTarget": {
+      "type": "boolean"
+    },
+    "cleanupSucceeded": {
+      "type": "boolean"
+    },
+    "evaluationRunId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "application": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/application"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recommendation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/recommendation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failures": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/failure"
+      }
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 900000
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,96}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "failure": {
+      "enum": [
+        "applicationUnavailable",
+        "activationDenied",
+        "activationFailed",
+        "activationTimedOut",
+        "existingTargetForbidden",
+        "windowUnavailable",
+        "windowAmbiguous",
+        "applicationIdentityUnavailable",
+        "evaluationFailed",
+        "evaluationTimedOut",
+        "cleanupFailed",
+        "fingerprintDrift",
+        "environmentBlocked"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "discoverability",
+        "structure",
+        "identity",
+        "stateValue",
+        "actionability",
+        "focusNavigation",
+        "relationships",
+        "observation",
+        "providerStability",
+        "privacySafety",
+        "transportEquivalence"
+      ]
+    },
+    "limitation": {
+      "enum": [
+        "applicationUnavailable",
+        "windowUnavailable",
+        "windowAmbiguous",
+        "authorizationDenied",
+        "captureFailed",
+        "captureTimedOut",
+        "observationNotEvaluated",
+        "actionNotEvaluated",
+        "transportNotEvaluated",
+        "providerUnavailable",
+        "applicationIdentityUnavailable",
+        "environmentBlocked"
+      ]
+    },
+    "findingCode": {
+      "enum": [
+        "missingAccessibleName",
+        "unknownRole",
+        "flatOrBrokenStructure",
+        "duplicateIdentity",
+        "unstableIdentity",
+        "missingStateEvidence",
+        "missingValueEvidence",
+        "interactiveWithoutAction",
+        "actionWithoutVerifiedResult",
+        "focusSemanticsMissing",
+        "relationshipSemanticsMissing",
+        "observationSilent",
+        "observationNoisyOrDropped",
+        "observationUnexpectedChange",
+        "actionOutcomeUnknown",
+        "actionUnexpectedlyDenied",
+        "providerFailure",
+        "providerTimeout",
+        "providerGenerationLost",
+        "truncatedEvidence",
+        "invalidBounds",
+        "customSurface",
+        "transportMismatch",
+        "transportPrivacyFailure",
+        "passwordValueExposed",
+        "semanticAdapterExhausted",
+        "evidenceInsufficient"
+      ]
+    },
+    "dimensionScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "status",
+        "score",
+        "coverage",
+        "confidence",
+        "weight",
+        "eligibleUnits",
+        "passedUnits",
+        "evidenceCode"
+      ],
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        },
+        "status": {
+          "enum": [
+            "notEvaluated",
+            "evaluated",
+            "blocked"
+          ]
+        },
+        "score": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/percent"
+        },
+        "confidence": {
+          "$ref": "#/$defs/percent"
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "eligibleUnits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2560000000
+        },
+        "passedUnits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2560000000
+        },
+        "evidenceCode": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findingId",
+        "code",
+        "severity",
+        "origin",
+        "dimension",
+        "applicationAlias",
+        "scenarioId",
+        "evidenceCount",
+        "eligibleCount",
+        "releaseBlocking"
+      ],
+      "properties": {
+        "findingId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "code": {
+          "$ref": "#/$defs/findingCode"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "application",
+            "agentAccess",
+            "environment",
+            "evidence"
+          ]
+        },
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        },
+        "applicationAlias": {
+          "$ref": "#/$defs/alias"
+        },
+        "scenarioId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "evidenceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2560000000
+        },
+        "eligibleCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2560000000
+        },
+        "releaseBlocking": {
+          "type": "boolean"
+        }
+      }
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "weightProfileId",
+        "applicationAlias",
+        "applicationFingerprint",
+        "collectionStatus",
+        "applicationVersionClass",
+        "environmentClass",
+        "limitations",
+        "status",
+        "score",
+        "coverage",
+        "confidence",
+        "hasCriticalFinding",
+        "scenarioIds",
+        "dimensions",
+        "findings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.1"
+        },
+        "weightProfileId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "applicationAlias": {
+          "$ref": "#/$defs/alias"
+        },
+        "applicationFingerprint": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "collectionStatus": {
+          "enum": [
+            "notEvaluated",
+            "evaluated",
+            "blocked"
+          ]
+        },
+        "applicationVersionClass": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environmentClass": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/limitation"
+          }
+        },
+        "status": {
+          "enum": [
+            "notEvaluated",
+            "evaluated",
+            "blocked"
+          ]
+        },
+        "score": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/percent"
+        },
+        "confidence": {
+          "$ref": "#/$defs/percent"
+        },
+        "hasCriticalFinding": {
+          "type": "boolean"
+        },
+        "scenarioIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 11,
+          "maxItems": 11,
+          "items": {
+            "$ref": "#/$defs/dimensionScore"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommendationId",
+        "applicationAlias",
+        "kind",
+        "priority",
+        "expectedScoreImpact",
+        "requiresOwnerDecision",
+        "findingCodes"
+      ],
+      "properties": {
+        "recommendationId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "applicationAlias": {
+          "$ref": "#/$defs/alias"
+        },
+        "kind": {
+          "enum": [
+            "none",
+            "agentAccessCorrection",
+            "applicationSemanticAdapter",
+            "legacyAccessibilityAdapter",
+            "unsupportedSurface",
+            "insufficientEvidence",
+            "fallbackPerceptionCandidate"
+          ]
+        },
+        "priority": {
+          "$ref": "#/$defs/percent"
+        },
+        "expectedScoreImpact": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requiresOwnerDecision": {
+          "type": "boolean"
+        },
+        "findingCodes": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/findingCode"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Api/AgentAccess.Api.csproj" />
+    <ProjectReference Include="../AgentAccess.SecureApi/AgentAccess.SecureApi.csproj" />
+    <ProjectReference Include="../AgentAccess.Admin/AgentAccess.Admin.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

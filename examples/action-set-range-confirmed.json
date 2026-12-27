@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "snap_000000000000000000000000",
+  "elementId": "ui_000000000000000000000000",
+  "action": "setRangeValue",
+  "value": "75.5",
+  "confirmed": true
+}

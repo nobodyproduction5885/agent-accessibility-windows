@@ -1,0 +1,17 @@
+{
+  "clientId": "client_00000000000000000000000000000000",
+  "effect": "allow",
+  "capabilities": "elementSearch",
+  "scope": {
+    "processNames": [
+      "AgentAccess.SampleTarget"
+    ],
+    "roles": [
+      "button",
+      "textbox"
+    ]
+  },
+  "approvalRequirement": "none",
+  "description": "Synthetic target element-search access for selected roles.",
+  "schemaVersion": "1.0"
+}

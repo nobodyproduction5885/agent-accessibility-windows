@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/ui-snapshot.schema.json",
+  "title": "UiSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "capturedAtUtc",
+    "window",
+    "focusedElementId",
+    "elements",
+    "truncated",
+    "maxDepth",
+    "maxElements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^snap_[0-9a-f]{24}$"
+    },
+    "capturedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "focusedElementId": {
+      "type": ["string", "null"],
+      "pattern": "^ui_[0-9a-f]{24}$"
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "maxDepth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 40
+    },
+    "maxElements": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 10000
+    },
+    "window": {
+      "$ref": "#/$defs/window"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    }
+  },
+  "$defs": {
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elementId",
+        "title",
+        "processId",
+        "processName",
+        "nativeWindowHandle"
+      ],
+      "properties": {
+        "elementId": {
+          "type": "string",
+          "pattern": "^ui_[0-9a-f]{24}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "processId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "processName": {
+          "type": ["string", "null"]
+        },
+        "nativeWindowHandle": {
+          "type": "integer"
+        }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height", "isEmpty"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "isEmpty": { "type": "boolean" }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "offscreen",
+        "focused",
+        "keyboardFocusable",
+        "password",
+        "readOnly",
+        "selected",
+        "toggleState",
+        "expandCollapseState",
+        "rangeValue",
+        "rangeMinimum",
+        "rangeMaximum",
+        "horizontalScrollPercent",
+        "verticalScrollPercent"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "offscreen": { "type": "boolean" },
+        "focused": { "type": "boolean" },
+        "keyboardFocusable": { "type": "boolean" },
+        "password": { "type": "boolean" },
+        "readOnly": { "type": "boolean" },
+        "selected": { "type": ["boolean", "null"] },
+        "toggleState": {
+          "type": ["string", "null"],
+          "enum": ["off", "on", "indeterminate", null]
+        },
+        "expandCollapseState": {
+          "type": ["string", "null"],
+          "enum": ["collapsed", "expanded", "partiallyExpanded", "leafNode", null]
+        },
+        "rangeValue": { "type": ["number", "null"] },
+        "rangeMinimum": { "type": ["number", "null"] },
+        "rangeMaximum": { "type": ["number", "null"] },
+        "horizontalScrollPercent": { "type": ["number", "null"] },
+        "verticalScrollPercent": { "type": ["number", "null"] }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "parentId",
+        "role",
+        "name",
+        "value",
+        "automationId",
+        "className",
+        "frameworkId",
+        "localizedControlType",
+        "bounds",
+        "state",
+        "supportedPatterns",
+        "supportedActions",
+        "children",
+        "depth",
+        "processId",
+        "nativeWindowHandle",
+        "runtimeId",
+        "fingerprint"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ui_[0-9a-f]{24}$"
+        },
+        "parentId": {
+          "type": ["string", "null"],
+          "pattern": "^ui_[0-9a-f]{24}$"
+        },
+        "role": { "type": "string" },
+        "name": { "type": "string" },
+        "value": { "type": ["string", "null"] },
+        "automationId": { "type": "string" },
+        "className": { "type": "string" },
+        "frameworkId": { "type": "string" },
+        "localizedControlType": { "type": "string" },
+        "bounds": { "$ref": "#/$defs/bounds" },
+        "state": { "$ref": "#/$defs/state" },
+        "supportedPatterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "supportedActions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "focus",
+              "invoke",
+              "setValue",
+              "setRangeValue",
+              "toggle",
+              "select",
+              "expand",
+              "collapse",
+              "scrollForward",
+              "scrollBackward"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ui_[0-9a-f]{24}$"
+          },
+          "uniqueItems": true
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "processId": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nativeWindowHandle": {
+          "type": "integer"
+        },
+        "runtimeId": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

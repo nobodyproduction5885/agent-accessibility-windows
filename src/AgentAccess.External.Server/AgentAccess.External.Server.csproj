@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Core/AgentAccess.Core.csproj" />
+    <ProjectReference Include="../AgentAccess.Authorization/AgentAccess.Authorization.csproj" />
+    <ProjectReference Include="../AgentAccess.External.Protocol/AgentAccess.External.Protocol.csproj" />
+  </ItemGroup>
+</Project>

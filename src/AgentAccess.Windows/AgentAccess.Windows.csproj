@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Core/AgentAccess.Core.csproj" />
+    <ProjectReference Include="../AgentAccess.State/AgentAccess.State.csproj" />
+    <ProjectReference Include="../AgentAccess.Observation/AgentAccess.Observation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Interop.UIAutomationClient" Version="[10.19041.0]" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AgentAccess.Provider.RuntimeSelfTest" />
+    <InternalsVisibleTo Include="AgentAccess.External.Server.SelfTest" />
+    <InternalsVisibleTo Include="AgentAccess.Provider.Worker" />
+    <InternalsVisibleTo Include="AgentAccess.Action.Worker" />
+    <Compile Remove="Testing/**/*.cs" />
+  </ItemGroup>
+</Project>

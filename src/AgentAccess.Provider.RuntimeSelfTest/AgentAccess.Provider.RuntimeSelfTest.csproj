@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Provider.Supervisor/AgentAccess.Provider.Supervisor.csproj" />
+    <ProjectReference Include="../AgentAccess.Observation/AgentAccess.Observation.csproj" />
+    <ProjectReference Include="../AgentAccess.State/AgentAccess.State.csproj" />
+    <ProjectReference Include="../AgentAccess.Authorization/AgentAccess.Authorization.csproj" />
+    <ProjectReference Include="../AgentAccess.Windows/AgentAccess.Windows.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.FaultTarget/AgentAccess.Provider.FaultTarget.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Provider.Worker/AgentAccess.Provider.Worker.csproj" />
+    <ProjectReference Include="../AgentAccess.Action.FaultTarget/AgentAccess.Action.FaultTarget.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

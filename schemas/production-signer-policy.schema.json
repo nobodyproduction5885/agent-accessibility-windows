@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/agentaccess/schemas/production-signer-policy.schema.json",
+  "title": "AgentAccess production signer policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "policyId",
+    "generation",
+    "publisherSubject",
+    "allowedCertificateThumbprints",
+    "requiredEnhancedKeyUsageOids",
+    "allowedPublicKeyAlgorithms",
+    "allowedDigestAlgorithms",
+    "minimumRsaKeySizeBits",
+    "timestamp",
+    "revocation",
+    "effectiveAtUtc",
+    "previousPolicyIds",
+    "minimumProductVersion"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "policyId": { "$ref": "#/$defs/identifier" },
+    "generation": { "type": "integer", "minimum": 1 },
+    "publisherSubject": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "allowedCertificateThumbprints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/thumbprint" }
+    },
+    "requiredEnhancedKeyUsageOids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "contains": { "const": "1.3.6.1.5.5.7.3.3" },
+      "items": { "type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+)+$", "maxLength": 128 }
+    },
+    "allowedPublicKeyAlgorithms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/identifier" }
+    },
+    "allowedDigestAlgorithms": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "contains": { "const": "sha256" },
+      "items": { "$ref": "#/$defs/identifier" }
+    },
+    "minimumRsaKeySizeBits": {
+      "type": "integer",
+      "minimum": 2048,
+      "maximum": 16384
+    },
+    "timestamp": { "$ref": "#/$defs/timestampPolicy" },
+    "revocation": { "$ref": "#/$defs/revocationPolicy" },
+    "effectiveAtUtc": { "type": "string", "format": "date-time" },
+    "retiresAtUtc": { "type": ["string", "null"], "format": "date-time" },
+    "previousPolicyIds": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/identifier" }
+    },
+    "minimumProductVersion": { "$ref": "#/$defs/version" }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+    "thumbprint": { "type": "string", "pattern": "^[A-Fa-f0-9]{40,128}$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$", "maxLength": 64 },
+    "timestampPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "allowedAuthoritySubjects", "allowedAuthorityThumbprints", "maximumFutureSkewSeconds", "maximumAgeDays"],
+      "properties": {
+        "required": { "const": true },
+        "allowedAuthoritySubjects": { "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 512 } },
+        "allowedAuthorityThumbprints": { "type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/thumbprint" } },
+        "maximumFutureSkewSeconds": { "type": "integer", "minimum": 0, "maximum": 600 },
+        "maximumAgeDays": { "type": "integer", "minimum": 1, "maximum": 3650 }
+      }
+    },
+    "revocationPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "timeoutSeconds", "allowFreshCachedResult", "maximumCacheAgeHours", "networkFailureBehavior"],
+      "properties": {
+        "required": { "const": true },
+        "timeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "allowFreshCachedResult": { "const": false },
+        "maximumCacheAgeHours": { "const": 0 },
+        "networkFailureBehavior": { "const": "failClosed" }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/agentaccess/schemas/evaluation-weight-profile.schema.json",
+  "title": "AgentAccess evaluation weight profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "dimensions",
+    "minimumAggregateCoverage",
+    "minimumComparableCoverage",
+    "regressionThresholdPoints",
+    "maximumFindings"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "profileId": { "$ref": "#/$defs/identifier" },
+    "dimensions": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "weight", "targetEvidenceUnits"],
+        "properties": {
+          "dimension": { "$ref": "#/$defs/dimension" },
+          "weight": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "targetEvidenceUnits": { "type": "integer", "minimum": 1, "maximum": 10000000 }
+        }
+      }
+    },
+    "minimumAggregateCoverage": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "minimumComparableCoverage": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "regressionThresholdPoints": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "maximumFindings": { "type": "integer", "minimum": 1, "maximum": 5000 }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+    "dimension": {
+      "enum": [
+        "discoverability",
+        "structure",
+        "identity",
+        "stateValue",
+        "actionability",
+        "focusNavigation",
+        "relationships",
+        "observation",
+        "providerStability",
+        "privacySafety",
+        "transportEquivalence"
+      ]
+    }
+  }
+}

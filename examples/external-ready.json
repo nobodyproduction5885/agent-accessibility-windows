@@ -1,0 +1,14 @@
+{
+  "sessionId": "session_0123456789abcdef0123456789abcdef",
+  "clientId": "client_0123456789abcdef0123456789abcdef",
+  "bindingId": "binding_0123456789abcdef0123456789abcdef",
+  "authorizationRevision": 12,
+  "gatewayVersion": "0.6.0-dev",
+  "protocolVersion": "1.0",
+  "maximumFrameBytes": 1048576,
+  "maximumResponseBytes": 262144,
+  "requestTimeoutMs": 15000,
+  "actionsAvailable": false,
+  "expiresAtUtc": "2026-12-31T23:59:59Z",
+  "nonce": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}

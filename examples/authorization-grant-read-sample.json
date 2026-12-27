@@ -1,0 +1,13 @@
+{
+  "clientId": "client_00000000000000000000000000000000",
+  "effect": "allow",
+  "capabilities": "windowsRead, snapshotCapture, snapshotRead",
+  "scope": {
+    "processNames": [
+      "AgentAccess.SampleTarget"
+    ]
+  },
+  "approvalRequirement": "none",
+  "description": "Synthetic target window and snapshot read access.",
+  "schemaVersion": "1.0"
+}

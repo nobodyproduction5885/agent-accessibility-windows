@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "request",
+  "requestId": "req_windows_1",
+  "sessionId": "session_0123456789abcdef",
+  "operation": "windowsList",
+  "payload": {},
+  "idempotencyKey": null,
+  "errorCode": null,
+  "errorMessage": null,
+  "sentAtUtc": "2026-08-24T00:00:00Z"
+}

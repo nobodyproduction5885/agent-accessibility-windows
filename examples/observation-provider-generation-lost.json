@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.1",
+  "sequence": 44,
+  "sessionId": "obs_0123456789abcdef0123456789abcdef",
+  "occurredAtUtc": "2026-08-16T00:00:00Z",
+  "kind": "providerGenerationLost",
+  "state": "faulted",
+  "signals": [
+    "providerGenerationLost"
+  ],
+  "snapshotId": null,
+  "changes": null,
+  "metrics": {
+    "signalsReceived": 8,
+    "signalsCoalesced": 5,
+    "signalsDropped": 0,
+    "capturesAttempted": 3,
+    "capturesSucceeded": 3,
+    "capturesFailed": 0,
+    "capturesTimedOut": 0,
+    "consecutiveFailures": 0,
+    "lastCaptureDurationMs": 21.4,
+    "averageCaptureDurationMs": 24.1,
+    "maximumCaptureDurationMs": 29.7,
+    "lastElementCount": 64,
+    "lastSnapshotTruncated": false
+  },
+  "errorCode": "PROVIDER_GENERATION_LOST",
+  "message": "The isolated provider generation ended. Start a new observation after provider recovery."
+}

@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.invalid/agentaccess/matrix-comparison.schema.json",
+  "title": "AgentAccess matrix comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "baselineMatrixRunId",
+    "candidateMatrixRunId",
+    "sufficiencyProfileId",
+    "baselineAttemptSetHash",
+    "candidateAttemptSetHash",
+    "classification",
+    "applications"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "baselineMatrixRunId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "candidateMatrixRunId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "sufficiencyProfileId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "baselineAttemptSetHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "candidateAttemptSetHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "applications": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/application"
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,96}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "delta": {
+      "type": "integer",
+      "minimum": -100,
+      "maximum": 100
+    },
+    "classification": {
+      "enum": [
+        "notComparable",
+        "unchanged",
+        "regression",
+        "improvement"
+      ]
+    },
+    "findingCode": {
+      "enum": [
+        "missingAccessibleName",
+        "unknownRole",
+        "flatOrBrokenStructure",
+        "duplicateIdentity",
+        "unstableIdentity",
+        "missingStateEvidence",
+        "missingValueEvidence",
+        "interactiveWithoutAction",
+        "actionWithoutVerifiedResult",
+        "focusSemanticsMissing",
+        "relationshipSemanticsMissing",
+        "observationSilent",
+        "observationNoisyOrDropped",
+        "observationUnexpectedChange",
+        "actionOutcomeUnknown",
+        "actionUnexpectedlyDenied",
+        "providerFailure",
+        "providerTimeout",
+        "providerGenerationLost",
+        "truncatedEvidence",
+        "invalidBounds",
+        "customSurface",
+        "transportMismatch",
+        "transportPrivacyFailure",
+        "passwordValueExposed",
+        "semanticAdapterExhausted",
+        "evidenceInsufficient"
+      ]
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicationAlias",
+        "classification",
+        "medianScoreDelta",
+        "medianCoverageDelta",
+        "minimumConfidenceDelta",
+        "newPersistentFindings",
+        "resolvedPersistentFindings",
+        "dimensions",
+        "newFindingIdentities",
+        "resolvedFindingIdentities"
+      ],
+      "properties": {
+        "applicationAlias": {
+          "$ref": "#/$defs/alias"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "medianScoreDelta": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/delta"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "medianCoverageDelta": {
+          "$ref": "#/$defs/delta"
+        },
+        "minimumConfidenceDelta": {
+          "$ref": "#/$defs/delta"
+        },
+        "newPersistentFindings": {
+          "type": "array",
+          "maxItems": 27,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/findingCode"
+          }
+        },
+        "resolvedPersistentFindings": {
+          "type": "array",
+          "maxItems": 27,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/findingCode"
+          }
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 11,
+          "items": {
+            "$ref": "#/$defs/dimensionComparison"
+          }
+        },
+        "newFindingIdentities": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/findingIdentity"
+          }
+        },
+        "resolvedFindingIdentities": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/findingIdentity"
+          }
+        }
+      }
+    },
+    "dimensionComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "baselineMedianScore",
+        "candidateMedianScore",
+        "medianScoreDelta",
+        "scoreRangeDelta",
+        "medianCoverageDelta",
+        "minimumConfidenceDelta",
+        "classification"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "discoverability",
+            "structure",
+            "identity",
+            "stateValue",
+            "actionability",
+            "focusNavigation",
+            "relationships",
+            "observation",
+            "providerStability",
+            "privacySafety",
+            "transportEquivalence"
+          ]
+        },
+        "baselineMedianScore": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidateMedianScore": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "medianScoreDelta": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/delta"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scoreRangeDelta": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/delta"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "medianCoverageDelta": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/delta"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minimumConfidenceDelta": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/delta"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        }
+      }
+    },
+    "findingIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "origin",
+        "maximumSeverity"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/findingCode"
+        },
+        "origin": {
+          "enum": [
+            "application",
+            "agentAccess",
+            "environment",
+            "evidence"
+          ]
+        },
+        "maximumSeverity": {
+          "enum": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ]
+        }
+      }
+    }
+  }
+}

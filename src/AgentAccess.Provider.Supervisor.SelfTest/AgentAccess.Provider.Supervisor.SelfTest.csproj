@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Cli/AgentAccess.Cli.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.Supervisor/AgentAccess.Provider.Supervisor.csproj" />
+  </ItemGroup>
+</Project>

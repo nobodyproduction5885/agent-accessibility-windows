@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/agentaccess/schemas/evaluation-run-report.schema.json",
+  "title": "AgentAccess evaluation run report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runId",
+    "planId",
+    "weightProfileId",
+    "sourceCommitSha",
+    "completedAtUtc",
+    "status",
+    "coverage",
+    "confidence",
+    "hasCriticalFinding",
+    "scenarios",
+    "applications",
+    "recommendations"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.1" },
+    "runId": { "$ref": "#/$defs/identifier" },
+    "planId": { "$ref": "#/$defs/identifier" },
+    "weightProfileId": { "$ref": "#/$defs/identifier" },
+    "sourceCommitSha": { "$ref": "#/$defs/commitSha" },
+    "sourcePackageId": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+    "completedAtUtc": { "type": "string", "format": "date-time" },
+    "status": { "$ref": "#/$defs/status" },
+    "score": { "oneOf": [{ "$ref": "#/$defs/percent" }, { "type": "null" }] },
+    "coverage": { "$ref": "#/$defs/percent" },
+    "confidence": { "$ref": "#/$defs/percent" },
+    "hasCriticalFinding": { "type": "boolean" },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/scenarioScorecard" }
+    },
+    "applications": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/applicationScorecard" }
+    },
+    "recommendations": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/recommendation" }
+    }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+    "alias": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,96}$" },
+    "commitSha": { "type": "string", "pattern": "^[A-Fa-f0-9]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" },
+    "percent": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "status": { "enum": ["notEvaluated", "evaluated", "blocked"] },
+    "collectionStatus": { "enum": ["notEvaluated", "evaluated", "blocked"] },
+    "limitation": {
+      "enum": [
+        "applicationUnavailable",
+        "windowUnavailable",
+        "windowAmbiguous",
+        "authorizationDenied",
+        "captureFailed",
+        "captureTimedOut",
+        "observationNotEvaluated",
+        "actionNotEvaluated",
+        "transportNotEvaluated",
+        "providerUnavailable",
+        "applicationIdentityUnavailable",
+        "environmentBlocked"
+      ]
+    },
+    "findingCode": {
+      "enum": [
+        "missingAccessibleName",
+        "unknownRole",
+        "flatOrBrokenStructure",
+        "duplicateIdentity",
+        "unstableIdentity",
+        "missingStateEvidence",
+        "missingValueEvidence",
+        "interactiveWithoutAction",
+        "actionWithoutVerifiedResult",
+        "focusSemanticsMissing",
+        "relationshipSemanticsMissing",
+        "observationSilent",
+        "observationNoisyOrDropped",
+        "observationUnexpectedChange",
+        "actionOutcomeUnknown",
+        "actionUnexpectedlyDenied",
+        "providerFailure",
+        "providerTimeout",
+        "providerGenerationLost",
+        "truncatedEvidence",
+        "invalidBounds",
+        "customSurface",
+        "transportMismatch",
+        "transportPrivacyFailure",
+        "passwordValueExposed",
+        "semanticAdapterExhausted",
+        "evidenceInsufficient"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "discoverability",
+        "structure",
+        "identity",
+        "stateValue",
+        "actionability",
+        "focusNavigation",
+        "relationships",
+        "observation",
+        "providerStability",
+        "privacySafety",
+        "transportEquivalence"
+      ]
+    },
+    "dimensionScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "status",
+        "coverage",
+        "confidence",
+        "weight",
+        "eligibleUnits",
+        "passedUnits"
+      ],
+      "properties": {
+        "dimension": { "$ref": "#/$defs/dimension" },
+        "status": { "$ref": "#/$defs/status" },
+        "score": { "oneOf": [{ "$ref": "#/$defs/percent" }, { "type": "null" }] },
+        "coverage": { "$ref": "#/$defs/percent" },
+        "confidence": { "$ref": "#/$defs/percent" },
+        "weight": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "eligibleUnits": { "type": "integer", "minimum": 0, "maximum": 2560000000 },
+        "passedUnits": { "type": "integer", "minimum": 0, "maximum": 2560000000 },
+        "evidenceCode": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findingId",
+        "code",
+        "severity",
+        "origin",
+        "dimension",
+        "applicationAlias",
+        "scenarioId",
+        "evidenceCount",
+        "eligibleCount",
+        "releaseBlocking"
+      ],
+      "properties": {
+        "findingId": { "$ref": "#/$defs/sha256" },
+        "code": { "$ref": "#/$defs/findingCode" },
+        "severity": { "enum": ["info", "warning", "error", "critical"] },
+        "origin": { "enum": ["application", "agentAccess", "environment", "evidence"] },
+        "dimension": { "$ref": "#/$defs/dimension" },
+        "applicationAlias": { "$ref": "#/$defs/alias" },
+        "scenarioId": { "$ref": "#/$defs/identifier" },
+        "evidenceCount": { "type": "integer", "minimum": 0, "maximum": 2560000000 },
+        "eligibleCount": { "type": "integer", "minimum": 0, "maximum": 2560000000 },
+        "releaseBlocking": { "type": "boolean" }
+      }
+    },
+    "scenarioScorecard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "weightProfileId",
+        "scenarioId",
+        "applicationAlias",
+        "collectionStatus",
+        "limitations",
+        "status",
+        "coverage",
+        "confidence",
+        "hasCriticalFinding",
+        "dimensions",
+        "findings"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "1.1" },
+        "weightProfileId": { "$ref": "#/$defs/identifier" },
+        "scenarioId": { "$ref": "#/$defs/identifier" },
+        "applicationAlias": { "$ref": "#/$defs/alias" },
+        "applicationFingerprint": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "collectionStatus": { "$ref": "#/$defs/collectionStatus" },
+        "applicationVersionClass": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+        "environmentClass": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+        "limitations": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/limitation" } },
+        "status": { "$ref": "#/$defs/status" },
+        "score": { "oneOf": [{ "$ref": "#/$defs/percent" }, { "type": "null" }] },
+        "coverage": { "$ref": "#/$defs/percent" },
+        "confidence": { "$ref": "#/$defs/percent" },
+        "hasCriticalFinding": { "type": "boolean" },
+        "dimensions": { "type": "array", "minItems": 11, "maxItems": 11, "items": { "$ref": "#/$defs/dimensionScore" } },
+        "findings": { "type": "array", "maxItems": 5000, "items": { "$ref": "#/$defs/finding" } }
+      }
+    },
+    "applicationScorecard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "weightProfileId",
+        "applicationAlias",
+        "collectionStatus",
+        "limitations",
+        "status",
+        "coverage",
+        "confidence",
+        "hasCriticalFinding",
+        "scenarioIds",
+        "dimensions",
+        "findings"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "1.1" },
+        "weightProfileId": { "$ref": "#/$defs/identifier" },
+        "applicationAlias": { "$ref": "#/$defs/alias" },
+        "applicationFingerprint": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "collectionStatus": { "$ref": "#/$defs/collectionStatus" },
+        "applicationVersionClass": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+        "environmentClass": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+        "limitations": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/limitation" } },
+        "status": { "$ref": "#/$defs/status" },
+        "score": { "oneOf": [{ "$ref": "#/$defs/percent" }, { "type": "null" }] },
+        "coverage": { "$ref": "#/$defs/percent" },
+        "confidence": { "$ref": "#/$defs/percent" },
+        "hasCriticalFinding": { "type": "boolean" },
+        "scenarioIds": { "type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": { "$ref": "#/$defs/identifier" } },
+        "dimensions": { "type": "array", "minItems": 11, "maxItems": 11, "items": { "$ref": "#/$defs/dimensionScore" } },
+        "findings": { "type": "array", "maxItems": 5000, "items": { "$ref": "#/$defs/finding" } }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommendationId",
+        "applicationAlias",
+        "kind",
+        "priority",
+        "requiresOwnerDecision",
+        "findingCodes"
+      ],
+      "properties": {
+        "recommendationId": { "$ref": "#/$defs/sha256" },
+        "applicationAlias": { "$ref": "#/$defs/alias" },
+        "kind": { "enum": ["none", "agentAccessCorrection", "applicationSemanticAdapter", "legacyAccessibilityAdapter", "unsupportedSurface", "insufficientEvidence", "fallbackPerceptionCandidate"] },
+        "priority": { "$ref": "#/$defs/percent" },
+        "expectedScoreImpact": { "oneOf": [{ "$ref": "#/$defs/percent" }, { "type": "null" }] },
+        "requiresOwnerDecision": { "type": "boolean" },
+        "findingCodes": { "type": "array", "maxItems": 64, "uniqueItems": true, "items": { "$ref": "#/$defs/findingCode" } }
+      }
+    }
+  }
+}

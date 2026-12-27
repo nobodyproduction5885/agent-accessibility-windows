@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/ui-observation-event-page.schema.json",
+  "title": "AgentAccess UI observation event page",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sessionId",
+    "requestedAfterSequence",
+    "earliestAvailableSequence",
+    "latestSequence",
+    "nextAfterSequence",
+    "cursorGap",
+    "events"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^obs_[a-f0-9]{32}$"
+    },
+    "requestedAfterSequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "earliestAvailableSequence": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "latestSequence": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "nextAfterSequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cursorGap": {
+      "type": "boolean"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "ui-observation-event.schema.json"
+      }
+    }
+  }
+}

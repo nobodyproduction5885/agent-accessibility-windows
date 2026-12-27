@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "productId": "AgentAccess",
+  "activeVersion": "0.6.0-dev",
+  "activePackageId": "agentaccess-0.6.0-dev-x64",
+  "activeManifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "rollbackVersion": "0.5.0",
+  "rollbackPackageId": "agentaccess-0.5.0-x64",
+  "rollbackManifestSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "activatedAtUtc": "2026-08-25T00:00:00Z",
+  "generation": 2
+}

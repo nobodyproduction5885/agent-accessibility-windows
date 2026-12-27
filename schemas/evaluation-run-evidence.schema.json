@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/agentaccess/schemas/evaluation-run-evidence.schema.json",
+  "title": "AgentAccess evaluation run evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "runId",
+    "planId",
+    "weightProfileId",
+    "sourceCommitSha",
+    "startedAtUtc",
+    "completedAtUtc",
+    "scenarios"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.1" },
+    "runId": { "$ref": "#/$defs/identifier" },
+    "planId": { "$ref": "#/$defs/identifier" },
+    "weightProfileId": { "$ref": "#/$defs/identifier" },
+    "sourceCommitSha": { "$ref": "#/$defs/commitSha" },
+    "sourcePackageId": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+    "startedAtUtc": { "type": "string", "format": "date-time" },
+    "completedAtUtc": { "type": "string", "format": "date-time" },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/scenario" }
+    }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+    "alias": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,96}$" },
+    "commitSha": { "type": "string", "pattern": "^[A-Fa-f0-9]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" },
+    "count": { "type": "integer", "minimum": 0, "maximum": 10000000 },
+    "collectionStatus": { "enum": ["notEvaluated", "evaluated", "blocked"] },
+    "limitation": {
+      "enum": [
+        "applicationUnavailable",
+        "windowUnavailable",
+        "windowAmbiguous",
+        "authorizationDenied",
+        "captureFailed",
+        "captureTimedOut",
+        "observationNotEvaluated",
+        "actionNotEvaluated",
+        "transportNotEvaluated",
+        "providerUnavailable",
+        "applicationIdentityUnavailable",
+        "environmentBlocked"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "discoverability",
+        "structure",
+        "identity",
+        "stateValue",
+        "actionability",
+        "focusNavigation",
+        "relationships",
+        "observation",
+        "providerStability",
+        "privacySafety",
+        "transportEquivalence"
+      ]
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "scenarioId",
+        "applicationAlias",
+        "mutationPolicy",
+        "collectionStatus",
+        "requiredDimensions",
+        "limitations",
+        "snapshot",
+        "durationMs"
+      ],
+      "properties": {
+        "schemaVersion": { "const": "1.1" },
+        "scenarioId": { "$ref": "#/$defs/identifier" },
+        "applicationAlias": { "$ref": "#/$defs/alias" },
+        "applicationFingerprint": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+        "mutationPolicy": { "enum": ["readOnly", "sampleTargetOnly"] },
+        "collectionStatus": { "$ref": "#/$defs/collectionStatus" },
+        "applicationVersionClass": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+        "environmentClass": { "oneOf": [{ "$ref": "#/$defs/identifier" }, { "type": "null" }] },
+        "requiredDimensions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 11,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/dimension" }
+        },
+        "limitations": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/limitation" }
+        },
+        "snapshot": { "$ref": "#/$defs/snapshot" },
+        "observation": { "oneOf": [{ "$ref": "#/$defs/observation" }, { "type": "null" }] },
+        "action": { "oneOf": [{ "$ref": "#/$defs/action" }, { "type": "null" }] },
+        "provider": { "oneOf": [{ "$ref": "#/$defs/provider" }, { "type": "null" }] },
+        "transport": { "oneOf": [{ "$ref": "#/$defs/transport" }, { "type": "null" }] },
+        "durationMs": { "type": "integer", "minimum": 0, "maximum": 86400000 }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalElements",
+        "eligibleNameElements",
+        "namedElements",
+        "knownRoleElements",
+        "structuredElements",
+        "stableIdentityElements",
+        "duplicateIdentityElements",
+        "statefulElements",
+        "statefulEvidenceElements",
+        "valueEligibleElements",
+        "valueEvidenceElements",
+        "interactiveElements",
+        "interactiveWithActions",
+        "focusableElements",
+        "focusSemanticsElements",
+        "relationshipEligibleElements",
+        "relationshipEvidenceElements",
+        "customSurfaceElements",
+        "emptyBoundsElements",
+        "passwordElements",
+        "passwordValueExposureCount",
+        "legacyAccessibilitySignalElements",
+        "truncated"
+      ],
+      "properties": {
+        "totalElements": { "$ref": "#/$defs/count" },
+        "eligibleNameElements": { "$ref": "#/$defs/count" },
+        "namedElements": { "$ref": "#/$defs/count" },
+        "knownRoleElements": { "$ref": "#/$defs/count" },
+        "structuredElements": { "$ref": "#/$defs/count" },
+        "stableIdentityElements": { "$ref": "#/$defs/count" },
+        "duplicateIdentityElements": { "$ref": "#/$defs/count" },
+        "statefulElements": { "$ref": "#/$defs/count" },
+        "statefulEvidenceElements": { "$ref": "#/$defs/count" },
+        "valueEligibleElements": { "$ref": "#/$defs/count" },
+        "valueEvidenceElements": { "$ref": "#/$defs/count" },
+        "interactiveElements": { "$ref": "#/$defs/count" },
+        "interactiveWithActions": { "$ref": "#/$defs/count" },
+        "focusableElements": { "$ref": "#/$defs/count" },
+        "focusSemanticsElements": { "$ref": "#/$defs/count" },
+        "relationshipEligibleElements": { "$ref": "#/$defs/count" },
+        "relationshipEvidenceElements": { "$ref": "#/$defs/count" },
+        "customSurfaceElements": { "$ref": "#/$defs/count" },
+        "emptyBoundsElements": { "$ref": "#/$defs/count" },
+        "passwordElements": { "$ref": "#/$defs/count" },
+        "passwordValueExposureCount": { "$ref": "#/$defs/count" },
+        "legacyAccessibilitySignalElements": { "$ref": "#/$defs/count" },
+        "truncated": { "type": "boolean" }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signalsReceived",
+        "signalsCoalesced",
+        "signalsDropped",
+        "capturesAttempted",
+        "capturesSucceeded",
+        "capturesFailed",
+        "capturesTimedOut",
+        "expectedSemanticChanges",
+        "observedSemanticChanges",
+        "unexpectedSemanticChanges",
+        "providerGenerationLosses"
+      ],
+      "properties": {
+        "signalsReceived": { "$ref": "#/$defs/count" },
+        "signalsCoalesced": { "$ref": "#/$defs/count" },
+        "signalsDropped": { "$ref": "#/$defs/count" },
+        "capturesAttempted": { "$ref": "#/$defs/count" },
+        "capturesSucceeded": { "$ref": "#/$defs/count" },
+        "capturesFailed": { "$ref": "#/$defs/count" },
+        "capturesTimedOut": { "$ref": "#/$defs/count" },
+        "expectedSemanticChanges": { "$ref": "#/$defs/count" },
+        "observedSemanticChanges": { "$ref": "#/$defs/count" },
+        "unexpectedSemanticChanges": { "$ref": "#/$defs/count" },
+        "providerGenerationLosses": { "$ref": "#/$defs/count" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actionsEligible",
+        "actionsAttempted",
+        "actionsSucceeded",
+        "actionsVerified",
+        "actionsUnknownOutcome",
+        "actionsUnexpectedlyDenied"
+      ],
+      "properties": {
+        "actionsEligible": { "$ref": "#/$defs/count" },
+        "actionsAttempted": { "$ref": "#/$defs/count" },
+        "actionsSucceeded": { "$ref": "#/$defs/count" },
+        "actionsVerified": { "$ref": "#/$defs/count" },
+        "actionsUnknownOutcome": { "$ref": "#/$defs/count" },
+        "actionsUnexpectedlyDenied": { "$ref": "#/$defs/count" }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestsAttempted",
+        "requestsSucceeded",
+        "failures",
+        "timeouts",
+        "restarts",
+        "generationLosses",
+        "finalHealthy"
+      ],
+      "properties": {
+        "requestsAttempted": { "$ref": "#/$defs/count" },
+        "requestsSucceeded": { "$ref": "#/$defs/count" },
+        "failures": { "$ref": "#/$defs/count" },
+        "timeouts": { "$ref": "#/$defs/count" },
+        "restarts": { "$ref": "#/$defs/count" },
+        "generationLosses": { "$ref": "#/$defs/count" },
+        "finalHealthy": { "type": "boolean" }
+      }
+    },
+    "transport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationsCompared",
+        "equivalentOperations",
+        "correlationFailures",
+        "privacyFailures"
+      ],
+      "properties": {
+        "operationsCompared": { "$ref": "#/$defs/count" },
+        "equivalentOperations": { "$ref": "#/$defs/count" },
+        "correlationFailures": { "$ref": "#/$defs/count" },
+        "privacyFailures": { "$ref": "#/$defs/count" }
+      }
+    }
+  }
+}

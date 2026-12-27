@@ -1,0 +1,9 @@
+{
+  "displayName": "Synthetic reader",
+  "limits": {
+    "requestsPerMinute": 120,
+    "maxConcurrentRequests": 4
+  },
+  "expiresAtUtc": null,
+  "schemaVersion": "1.0"
+}

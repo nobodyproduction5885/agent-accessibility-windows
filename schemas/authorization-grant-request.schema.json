@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/authorization-grant-request.schema.json",
+  "title": "AgentAccess grant creation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clientId",
+    "effect",
+    "capabilities",
+    "schemaVersion"
+  ],
+  "properties": {
+    "clientId": {
+      "type": "string",
+      "pattern": "^client_[0-9a-f]{32}$"
+    },
+    "effect": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "capabilities": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Comma-separated camel-case capability names accepted by JsonStringEnumConverter.",
+      "pattern": "^(?:windowsRead|snapshotCapture|snapshotRead|elementSearch|observationManage|actionPreview|actionExecute|approvalRead|approvalDecide|authorizationManage|auditRead|all)(, ?(?:windowsRead|snapshotCapture|snapshotRead|elementSearch|observationManage|actionPreview|actionExecute|approvalRead|approvalDecide|authorizationManage|auditRead|all))*$"
+    },
+    "scope": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "processNames": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": ".*\\S.*"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "windowTitlePatterns": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": ".*\\S.*"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "nativeWindowHandles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "roles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": ".*\\S.*"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "automationIds": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": ".*\\S.*"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "classNames": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": ".*\\S.*"
+          },
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      }
+    },
+    "approvalRequirement": {
+      "enum": [
+        "none",
+        "mutating",
+        "sensitive",
+        "allActions"
+      ]
+    },
+    "expiresAtUtc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 240
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  }
+}

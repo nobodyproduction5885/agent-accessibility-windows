@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/provider-capture-request.schema.json",
+  "title": "AgentAccess private provider capture request envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "requestId",
+    "generation",
+    "operation",
+    "payload"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "kind": {
+      "const": "request"
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "operation": {
+      "enum": [
+        "captureActiveWindow",
+        "captureWindow",
+        "captureObservationWindow"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nativeWindowHandle",
+        "publishActionRegistry",
+        "maxDepth",
+        "maxElements",
+        "maxValueLength"
+      ],
+      "properties": {
+        "nativeWindowHandle": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "publishActionRegistry": {
+          "type": "boolean"
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40,
+          "default": 12
+        },
+        "maxElements": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 10000,
+          "default": 1200
+        },
+        "maxValueLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000,
+          "default": 4000
+        }
+      }
+    },
+    "nonce": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 128
+    },
+    "errorCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "errorMessage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 512
+    },
+    "sentAtUtc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "captureActiveWindow"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "nativeWindowHandle": {
+                "type": "null"
+              },
+              "publishActionRegistry": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "captureWindow"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "nativeWindowHandle": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "publishActionRegistry": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "captureObservationWindow"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "nativeWindowHandle": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "publishActionRegistry": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

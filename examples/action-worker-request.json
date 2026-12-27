@@ -1,0 +1,31 @@
+{
+  "protocolVersion": "action-worker/1.0",
+  "action": {
+    "snapshotId": "snap_111111111111111111111111",
+    "elementId": "ui_222222222222222222222222",
+    "action": "setValue",
+    "value": "Synthetic fixture only",
+    "confirmed": true,
+    "schemaVersion": "1.0"
+  },
+  "binding": {
+    "nativeWindowHandle": 100,
+    "processId": 200,
+    "processStartTimeUtcTicks": 300,
+    "rootRuntimeId": [
+      42,
+      1
+    ],
+    "runtimeId": [
+      42,
+      2
+    ]
+  },
+  "registryToken": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "witness": {
+    "foregroundWindow": 400,
+    "pointerX": 10,
+    "pointerY": 20
+  },
+  "digest": "f43f8873f2fe1e62b8894c2038f2c62f522ee1b20c56e4c6845f7d1a94e3bebb"
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/ui-action-request.schema.json",
+  "title": "UiActionRequest",
+  "description": "A semantic action bound to one immutable AgentAccess snapshot and element.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "snapshotId", "elementId", "action", "confirmed"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^snap_[0-9a-f]{24}$"
+    },
+    "elementId": {
+      "type": "string",
+      "pattern": "^ui_[0-9a-f]{24}$"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "focus",
+        "invoke",
+        "setValue",
+        "setRangeValue",
+        "toggle",
+        "select",
+        "expand",
+        "collapse",
+        "scrollForward",
+        "scrollBackward"
+      ]
+    },
+    "value": {
+      "type": ["string", "null"],
+      "maxLength": 4096
+    },
+    "confirmed": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": ["setValue", "setRangeValue", "toggle"]
+          }
+        },
+        "required": ["action"]
+      },
+      "then": {
+        "required": ["value"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "toggle"
+          }
+        },
+        "required": ["action"]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "enum": ["on", "off", "indeterminate"]
+          }
+        }
+      }
+    }
+  ]
+}

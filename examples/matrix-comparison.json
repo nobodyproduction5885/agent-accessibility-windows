@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.1",
+  "baselineMatrixRunId": "matrix-run",
+  "candidateMatrixRunId": "matrix-run",
+  "sufficiencyProfileId": "agentaccess-matrix-sufficiency-1",
+  "baselineAttemptSetHash": "1cbe863ef52b16f43b36c202053535279083cd013a0bfa5fb325adae94a54df4",
+  "candidateAttemptSetHash": "1cbe863ef52b16f43b36c202053535279083cd013a0bfa5fb325adae94a54df4",
+  "classification": "unchanged",
+  "applications": [
+    {
+      "applicationAlias": "sample-target",
+      "classification": "unchanged",
+      "medianScoreDelta": 0,
+      "medianCoverageDelta": 0,
+      "minimumConfidenceDelta": 0,
+      "newPersistentFindings": [],
+      "resolvedPersistentFindings": [],
+      "dimensions": [
+        {
+          "dimension": "discoverability",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "structure",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "identity",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "stateValue",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "actionability",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "focusNavigation",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "relationships",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "observation",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "providerStability",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "privacySafety",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        },
+        {
+          "dimension": "transportEquivalence",
+          "baselineMedianScore": 90,
+          "candidateMedianScore": 90,
+          "medianScoreDelta": 0,
+          "scoreRangeDelta": 0,
+          "medianCoverageDelta": 0,
+          "minimumConfidenceDelta": 0,
+          "classification": "unchanged"
+        }
+      ],
+      "newFindingIdentities": [],
+      "resolvedFindingIdentities": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "policyId": "agentaccess-private-development",
+  "profile": "development",
+  "publisherSubject": "CN=AgentAccess Private Development",
+  "allowedCertificateThumbprints": ["D136D3243F527CEA8D2385A47B4E6C208206739E"],
+  "allowedSignatureAlgorithms": ["rsa-sha256"],
+  "authenticodeRequiredRoles": ["bootstrap", "setup", "secureHost", "providerWorker", "mcpAdapter", "clientCli", "adminCli", "agentView", "approvalDesk", "controlCenter", "runtimeLibrary"],
+  "requireTimestamp": false,
+  "requireOnlineRevocation": false,
+  "minimumProductVersion": "0.6.0-dev"
+}

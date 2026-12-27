@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.1",
+  "baselineRunId": "private-baseline-run",
+  "candidateRunId": "private-candidate-run",
+  "weightProfileId": "agentaccess-semantic-score-1",
+  "classification": "improvement",
+  "scoreDelta": 5,
+  "coverageDelta": 0,
+  "confidenceDelta": 2,
+  "dimensions": [
+    { "dimension": "discoverability", "baselineScore": 90, "candidateScore": 100, "scoreDelta": 10, "coverageDelta": 0, "classification": "improvement" },
+    { "dimension": "structure", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "identity", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "stateValue", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "actionability", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "focusNavigation", "baselineScore": 90, "candidateScore": 95, "scoreDelta": 5, "coverageDelta": 0, "classification": "improvement" },
+    { "dimension": "relationships", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "observation", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "providerStability", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "privacySafety", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" },
+    { "dimension": "transportEquivalence", "baselineScore": 100, "candidateScore": 100, "scoreDelta": 0, "coverageDelta": 0, "classification": "unchanged" }
+  ],
+  "newFindings": [],
+  "resolvedFindings": ["missingAccessibleName"],
+  "newFindingIds": [],
+  "resolvedFindingIds": ["dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"]
+}

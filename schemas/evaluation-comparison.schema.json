@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/agentaccess/schemas/evaluation-comparison.schema.json",
+  "title": "AgentAccess evaluation comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "baselineRunId",
+    "candidateRunId",
+    "weightProfileId",
+    "classification",
+    "coverageDelta",
+    "confidenceDelta",
+    "dimensions",
+    "newFindings",
+    "resolvedFindings",
+    "newFindingIds",
+    "resolvedFindingIds"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.1" },
+    "baselineRunId": { "$ref": "#/$defs/identifier" },
+    "candidateRunId": { "$ref": "#/$defs/identifier" },
+    "weightProfileId": { "$ref": "#/$defs/identifier" },
+    "classification": { "$ref": "#/$defs/classification" },
+    "scoreDelta": { "oneOf": [{ "$ref": "#/$defs/delta" }, { "type": "null" }] },
+    "coverageDelta": { "$ref": "#/$defs/delta" },
+    "confidenceDelta": { "$ref": "#/$defs/delta" },
+    "dimensions": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "coverageDelta",
+          "classification"
+        ],
+        "properties": {
+          "dimension": { "$ref": "#/$defs/dimension" },
+          "baselineScore": { "oneOf": [{ "$ref": "#/$defs/percent" }, { "type": "null" }] },
+          "candidateScore": { "oneOf": [{ "$ref": "#/$defs/percent" }, { "type": "null" }] },
+          "scoreDelta": { "oneOf": [{ "$ref": "#/$defs/delta" }, { "type": "null" }] },
+          "coverageDelta": { "$ref": "#/$defs/delta" },
+          "classification": { "$ref": "#/$defs/classification" }
+        }
+      }
+    },
+    "newFindings": {
+      "type": "array",
+      "maxItems": 5000,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/findingCode" }
+    },
+    "resolvedFindings": {
+      "type": "array",
+      "maxItems": 5000,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/findingCode" }
+    },
+    "newFindingIds": {
+      "type": "array",
+      "maxItems": 5000,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/sha256" }
+    },
+    "resolvedFindingIds": {
+      "type": "array",
+      "maxItems": 5000,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/sha256" }
+    }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+    "sha256": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" },
+    "percent": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "delta": { "type": "integer", "minimum": -100, "maximum": 100 },
+    "classification": { "enum": ["notComparable", "regression", "unchanged", "improvement"] },
+    "findingCode": {
+      "enum": [
+        "missingAccessibleName", "unknownRole", "flatOrBrokenStructure",
+        "duplicateIdentity", "unstableIdentity", "missingStateEvidence",
+        "missingValueEvidence", "interactiveWithoutAction",
+        "actionWithoutVerifiedResult", "focusSemanticsMissing",
+        "relationshipSemanticsMissing", "observationSilent",
+        "observationNoisyOrDropped", "observationUnexpectedChange",
+        "actionOutcomeUnknown", "actionUnexpectedlyDenied", "providerFailure",
+        "providerTimeout", "providerGenerationLost", "truncatedEvidence",
+        "invalidBounds", "customSurface", "transportMismatch",
+        "transportPrivacyFailure", "passwordValueExposed",
+        "semanticAdapterExhausted", "evidenceInsufficient"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "discoverability",
+        "structure",
+        "identity",
+        "stateValue",
+        "actionability",
+        "focusNavigation",
+        "relationships",
+        "observation",
+        "providerStability",
+        "privacySafety",
+        "transportEquivalence"
+      ]
+    }
+  }
+}

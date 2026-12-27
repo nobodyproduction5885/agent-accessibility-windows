@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "agentaccess-matrix-sufficiency-1",
+  "minimumMeasuredAttempts": 3,
+  "minimumEvaluatedAttempts": 2,
+  "minimumMedianCoverage": 60,
+  "minimumConfidence": 40,
+  "maximumScoreRange": 15,
+  "maximumDimensionRange": 20,
+  "requireStableFingerprint": true,
+  "allowCriticalFindings": false,
+  "maximumCleanupFailures": 0
+}

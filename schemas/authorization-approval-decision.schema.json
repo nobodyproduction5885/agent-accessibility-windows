@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/authorization-approval-decision.schema.json",
+  "title": "AgentAccess approval decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approved",
+    "schemaVersion"
+  ],
+  "properties": {
+    "approved": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 240
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  }
+}

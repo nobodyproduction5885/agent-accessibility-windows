@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "revision": 1,
+  "authorityId": "agentaccess-release-authority",
+  "effectiveAtUtc": "2026-08-27T00:00:00Z",
+  "revokedPolicyIds": [
+    "agentaccess-production-compromised"
+  ],
+  "revokedCertificateThumbprints": [],
+  "reasonCode": "KEY_COMPROMISE",
+  "algorithm": "rsaSha256",
+  "authorityCertificateBase64": "AQID",
+  "signatureBase64": "BAUG",
+  "signedAtUtc": "2026-08-27T00:00:00Z"
+}

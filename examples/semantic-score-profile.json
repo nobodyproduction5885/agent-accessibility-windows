@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "agentaccess-semantic-score-1",
+  "dimensions": [
+    { "dimension": "discoverability", "weight": 14, "targetEvidenceUnits": 50 },
+    { "dimension": "structure", "weight": 10, "targetEvidenceUnits": 50 },
+    { "dimension": "identity", "weight": 10, "targetEvidenceUnits": 50 },
+    { "dimension": "stateValue", "weight": 10, "targetEvidenceUnits": 30 },
+    { "dimension": "actionability", "weight": 14, "targetEvidenceUnits": 20 },
+    { "dimension": "focusNavigation", "weight": 8, "targetEvidenceUnits": 20 },
+    { "dimension": "relationships", "weight": 6, "targetEvidenceUnits": 20 },
+    { "dimension": "observation", "weight": 12, "targetEvidenceUnits": 20 },
+    { "dimension": "providerStability", "weight": 8, "targetEvidenceUnits": 20 },
+    { "dimension": "privacySafety", "weight": 6, "targetEvidenceUnits": 1 },
+    { "dimension": "transportEquivalence", "weight": 2, "targetEvidenceUnits": 10 }
+  ],
+  "minimumAggregateCoverage": 60,
+  "minimumComparableCoverage": 60,
+  "regressionThresholdPoints": 5,
+  "maximumFindings": 1000
+}

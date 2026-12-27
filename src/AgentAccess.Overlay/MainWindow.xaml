@@ -1,0 +1,273 @@
+<Window x:Class="AgentAccess.Overlay.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:AgentAccess.Overlay"
+        Title="Agent View — Developer Inspector"
+        Width="1420"
+        Height="900"
+        MinWidth="980"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <HierarchicalDataTemplate DataType="{x:Type local:TreeNodeViewModel}"
+                                  ItemsSource="{Binding Children}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Role}" FontWeight="SemiBold" />
+                <TextBlock Text="  " />
+                <TextBlock Text="{Binding DisplayName}" />
+                <TextBlock Margin="8,0,0,0"
+                           Foreground="DarkOrange"
+                           Text="{Binding DiagnosticBadge}" />
+            </StackPanel>
+        </HierarchicalDataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top"
+                Padding="10"
+                BorderBrush="#808080"
+                BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0"
+                           Margin="0,0,8,0"
+                           VerticalAlignment="Center"
+                           Text="Target" />
+                <ComboBox x:Name="WindowComboBox"
+                          Grid.Column="1"
+                          MinWidth="320"
+                          Margin="0,0,8,0"
+                          DisplayMemberPath="Display"
+                          AutomationProperties.Name="Target window" />
+                <Button x:Name="ReloadWindowsButton"
+                        Grid.Column="2"
+                        Margin="0,0,8,0"
+                        Padding="12,6"
+                        Content="Reload"
+                        AutomationProperties.Name="Reload target windows"
+                        Click="ReloadWindowsButton_Click" />
+                <Button x:Name="CaptureButton"
+                        Grid.Column="3"
+                        Margin="0,0,8,0"
+                        Padding="12,6"
+                        Content="Capture"
+                        IsDefault="True"
+                        AutomationProperties.Name="Capture selected target"
+                        Click="CaptureButton_Click" />
+                <CheckBox x:Name="HighlightCheckBox"
+                          Grid.Column="4"
+                          Margin="0,0,12,0"
+                          VerticalAlignment="Center"
+                          Content="Highlight selection"
+                          IsChecked="True"
+                          AutomationProperties.Name="Highlight selected element"
+                          Checked="HighlightCheckBox_Changed"
+                          Unchecked="HighlightCheckBox_Changed" />
+                <CheckBox x:Name="TopmostCheckBox"
+                          Grid.Column="5"
+                          VerticalAlignment="Center"
+                          Content="Always on top"
+                          AutomationProperties.Name="Keep Agent View on top"
+                          Checked="TopmostCheckBox_Changed"
+                          Unchecked="TopmostCheckBox_Changed" />
+            </Grid>
+        </Border>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText"
+                           Text="Starting Developer Agent View..."
+                           AutomationProperties.LiveSetting="Polite" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <Grid x:Name="WorkspaceGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftPaneColumn" Width="300" MinWidth="220" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition x:Name="CenterPaneColumn" Width="*" MinWidth="360" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition x:Name="RightPaneColumn" Width="430" MinWidth="300" />
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer x:Name="LeftPaneScrollViewer"
+                          Grid.Column="0"
+                          Padding="10"
+                          VerticalScrollBarVisibility="Auto"
+                          AutomationProperties.Name="Targets snapshots filters and provider health">
+                <StackPanel>
+                    <TextBlock FontSize="16"
+                               FontWeight="SemiBold"
+                               Text="Snapshots" />
+                    <ListBox x:Name="SnapshotListBox"
+                             Height="150"
+                             Margin="0,8,0,12"
+                             IsTabStop="True"
+                             KeyboardNavigation.TabNavigation="Once"
+                             DisplayMemberPath="Display"
+                             SelectionChanged="SnapshotListBox_SelectionChanged"
+                             AutomationProperties.Name="Retained snapshots" />
+
+                    <TextBlock FontWeight="SemiBold" Text="Compare against" />
+                    <ComboBox x:Name="BaselineComboBox"
+                              Margin="0,6,0,12"
+                              DisplayMemberPath="Display"
+                              SelectionChanged="Filter_Changed"
+                              AutomationProperties.Name="Comparison baseline" />
+
+                    <TextBlock FontSize="16"
+                               FontWeight="SemiBold"
+                               Text="Filters" />
+                    <TextBlock Margin="0,8,0,2" Text="Search" />
+                    <TextBox x:Name="SearchTextBox"
+                             Padding="5,3"
+                             AutomationProperties.Name="Search retained snapshot"
+                             TextChanged="SearchTextBox_TextChanged" />
+                    <TextBlock Margin="0,8,0,2" Text="Role" />
+                    <ComboBox x:Name="RoleComboBox"
+                              IsEditable="True"
+                              AutomationProperties.Name="Role filter"
+                              SelectionChanged="Filter_Changed"
+                              KeyUp="Filter_KeyUp" />
+                    <CheckBox x:Name="FocusedCheckBox"
+                              Margin="0,10,0,0"
+                              Content="Focused state"
+                              AutomationProperties.Name="Focused state filter"
+                              IsThreeState="True"
+                              IsChecked="{x:Null}"
+                              Click="Filter_Changed" />
+                    <CheckBox x:Name="EnabledCheckBox"
+                              Margin="0,6,0,0"
+                              Content="Enabled state"
+                              AutomationProperties.Name="Enabled state filter"
+                              IsThreeState="True"
+                              IsChecked="{x:Null}"
+                              Click="Filter_Changed" />
+                    <CheckBox x:Name="ChangedOnlyCheckBox"
+                              Margin="0,6,0,0"
+                              Content="Changed elements only"
+                              AutomationProperties.Name="Changed elements only filter"
+                              Click="Filter_Changed" />
+                    <TextBlock Margin="0,8,0,2" Text="Diagnostic code" />
+                    <ComboBox x:Name="DiagnosticComboBox"
+                              IsEditable="True"
+                              AutomationProperties.Name="Diagnostic code filter"
+                              SelectionChanged="Filter_Changed"
+                              KeyUp="Filter_KeyUp" />
+                    <Button x:Name="ClearFiltersButton"
+                            Margin="0,10,0,0"
+                            Padding="10,5"
+                            Content="Clear filters"
+                            AutomationProperties.Name="Clear Agent View filters"
+                            Click="ClearFiltersButton_Click" />
+
+                    <Separator Margin="0,14" />
+                    <TextBlock FontSize="16"
+                               FontWeight="SemiBold"
+                               Text="Provider health" />
+                    <TextBlock x:Name="HealthTextBlock"
+                               Margin="0,8,0,0"
+                               TextWrapping="Wrap"
+                               AutomationProperties.Name="Provider health"
+                               FontFamily="Consolas" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <GridSplitter x:Name="LeftGridSplitter"
+                          Grid.Column="1"
+                          Width="5"
+                          HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="Resize target and semantic tree panes" />
+
+            <DockPanel Grid.Column="2" Margin="8">
+                <TextBlock DockPanel.Dock="Top"
+                           Margin="0,0,0,6"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Text="Semantic tree" />
+                <TextBlock x:Name="TreeSummaryText"
+                           DockPanel.Dock="Top"
+                           Margin="0,0,0,8"
+                           TextWrapping="Wrap" />
+                <TreeView x:Name="SemanticTreeView"
+                          SelectedItemChanged="SemanticTreeView_SelectedItemChanged"
+                          IsTabStop="True"
+                          KeyboardNavigation.TabNavigation="Once"
+                          VirtualizingStackPanel.IsVirtualizing="True"
+                          VirtualizingStackPanel.VirtualizationMode="Recycling"
+                          AutomationProperties.Name="Agent semantic tree" />
+            </DockPanel>
+
+            <GridSplitter x:Name="RightGridSplitter"
+                          Grid.Column="3"
+                          Width="5"
+                          HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="Resize semantic tree and details panes" />
+
+            <TabControl x:Name="InspectorTabControl"
+                        Grid.Column="4"
+                        Margin="8"
+                        AutomationProperties.Name="Inspector views">
+                <TabItem x:Name="DetailsTabItem" Header="Details">
+                    <TextBox x:Name="DetailsTextBox"
+                             Margin="6"
+                             FontFamily="Consolas"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             AutomationProperties.Name="Selected element details"
+                             VerticalScrollBarVisibility="Auto" />
+                </TabItem>
+                <TabItem x:Name="DiagnosticsTabItem" Header="Diagnostics">
+                    <DataGrid x:Name="DiagnosticsGrid"
+                              Margin="6"
+                              IsReadOnly="True"
+                              AutoGenerateColumns="True"
+                              AutomationProperties.Name="Agent View diagnostics"
+                              EnableRowVirtualization="True" />
+                </TabItem>
+                <TabItem x:Name="DiffTabItem" Header="A/B Diff">
+                    <DataGrid x:Name="DiffGrid"
+                              Margin="6"
+                              IsReadOnly="True"
+                              AutoGenerateColumns="True"
+                              AutomationProperties.Name="Snapshot comparison changes"
+                              EnableRowVirtualization="True" />
+                </TabItem>
+                <TabItem x:Name="ExportTabItem" Header="Export">
+                    <StackPanel Margin="12">
+                        <TextBlock TextWrapping="Wrap"
+                                   Text="Diagnostic bundles exclude names, values, titles, credentials, screenshots, OCR, raw UIA objects, and authorization data by default." />
+                        <CheckBox x:Name="IncludeNamesCheckBox"
+                                  Margin="0,12,0,0"
+                                  Content="Explicitly include non-password element names"
+                                  AutomationProperties.Name="Include bounded non-password element names" />
+                        <CheckBox x:Name="IncludeValuesCheckBox"
+                                  Margin="0,8,0,0"
+                                  Content="Explicitly include bounded non-password element values"
+                                  AutomationProperties.Name="Include bounded non-password element values" />
+                        <Button x:Name="ExportButton"
+                                Margin="0,14,0,0"
+                                Padding="12,6"
+                                Content="Export diagnostic JSON..."
+                                AutomationProperties.Name="Export diagnostic JSON"
+                                Click="ExportButton_Click" />
+                        <TextBox x:Name="ExportManifestTextBox"
+                                 Margin="0,12,0,0"
+                                 Height="300"
+                                 IsReadOnly="True"
+                                 TextWrapping="Wrap"
+                                 AutomationProperties.Name="Diagnostic export field manifest"
+                                 VerticalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>

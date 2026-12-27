@@ -1,0 +1,57 @@
+<Project>
+  <PropertyGroup>
+    <AgentAccessActionWorkerOutput>$(MSBuildThisFileDirectory)src\AgentAccess.Action.Worker\bin\$(Configuration)\net10.0-windows\</AgentAccessActionWorkerOutput>
+    <AgentAccessProviderWorkerOutput>$(MSBuildThisFileDirectory)src\AgentAccess.Provider.Worker\bin\$(Configuration)\net10.0-windows\</AgentAccessProviderWorkerOutput>
+    <AgentAccessCopiesProviderWorker Condition="'$(MSBuildProjectName)' == 'AgentAccess.Api' Or '$(MSBuildProjectName)' == 'AgentAccess.SecureApi' Or '$(MSBuildProjectName)' == 'AgentAccess.Cli' Or '$(MSBuildProjectName)' == 'AgentAccess.Overlay'">true</AgentAccessCopiesProviderWorker>
+  </PropertyGroup>
+
+  <Target Name="CopyAgentAccessProviderWorker"
+          AfterTargets="Build"
+          Condition="'$(AgentAccessCopiesProviderWorker)' == 'true' And '$(DesignTimeBuild)' != 'true'">
+    <!-- Each host has a build-order-only ProjectReference to the worker. This
+         target copies the already-built private worker dependency closure and
+         never invokes a nested or concurrent worker build. -->
+    <Error Condition="!Exists('$(AgentAccessProviderWorkerOutput)AgentAccess.Provider.Worker.exe')"
+           Text="The isolated AgentAccess provider worker was not produced before host packaging." />
+    <ItemGroup>
+      <AgentAccessProviderWorkerFiles Include="$(AgentAccessProviderWorkerOutput)*.exe" />
+      <AgentAccessProviderWorkerFiles Include="$(AgentAccessProviderWorkerOutput)*.dll" />
+      <AgentAccessProviderWorkerFiles Include="$(AgentAccessProviderWorkerOutput)*.json" />
+      <AgentAccessProviderWorkerFiles Include="$(AgentAccessProviderWorkerOutput)*.pdb"
+                                      Condition="'$(DebugSymbols)' == 'true'" />
+      <AgentAccessProviderWorkerFiles Remove="$(AgentAccessProviderWorkerOutput)AgentAccess.Provider.FaultTarget.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AgentAccessProviderWorkerFiles)"
+          DestinationFolder="$(TargetDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyAgentAccessProviderWorkerToPublish"
+          AfterTargets="Publish"
+          DependsOnTargets="CopyAgentAccessProviderWorker"
+          Condition="'$(AgentAccessCopiesProviderWorker)' == 'true' And '$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <AgentAccessPublishedWorkerFiles Include="$(AgentAccessProviderWorkerOutput)*.exe" />
+      <AgentAccessPublishedWorkerFiles Include="$(AgentAccessProviderWorkerOutput)*.dll" />
+      <AgentAccessPublishedWorkerFiles Include="$(AgentAccessProviderWorkerOutput)*.json" />
+      <AgentAccessPublishedWorkerFiles Remove="$(AgentAccessProviderWorkerOutput)AgentAccess.Provider.FaultTarget.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AgentAccessPublishedWorkerFiles)"
+          DestinationFolder="$(PublishDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyAgentAccessActionWorker" AfterTargets="Build"
+          Condition="'$(MSBuildProjectName)' == 'AgentAccess.Provider.Worker' And '$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('$(AgentAccessActionWorkerOutput)AgentAccess.Action.Worker.exe')"
+           Text="The native action worker was not built before provider packaging." />
+    <ItemGroup>
+      <AgentAccessActionWorkerFiles Include="$(AgentAccessActionWorkerOutput)AgentAccess.Action.Worker.exe;$(AgentAccessActionWorkerOutput)AgentAccess.Action.Worker.dll;$(AgentAccessActionWorkerOutput)AgentAccess.Action.Worker.deps.json;$(AgentAccessActionWorkerOutput)AgentAccess.Action.Worker.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AgentAccessActionWorkerFiles)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyAgentAccessActionWorkerToPublish" AfterTargets="Publish"
+          DependsOnTargets="CopyAgentAccessActionWorker"
+          Condition="'$(MSBuildProjectName)' == 'AgentAccess.Provider.Worker' And '$(DesignTimeBuild)' != 'true'">
+    <Copy SourceFiles="@(AgentAccessActionWorkerFiles)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

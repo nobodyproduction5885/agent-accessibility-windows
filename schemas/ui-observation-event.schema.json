@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/ui-observation-event.schema.json",
+  "title": "AgentAccess UI observation event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sequence",
+    "sessionId",
+    "occurredAtUtc",
+    "kind",
+    "state",
+    "signals",
+    "metrics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^obs_[a-f0-9]{32}$"
+    },
+    "occurredAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kind": {
+      "enum": [
+        "sessionStarted",
+        "signalBatchReceived",
+        "signalsDropped",
+        "captureStarted",
+        "snapshotCaptured",
+        "snapshotUnchanged",
+        "captureTimedOut",
+        "captureFailed",
+        "windowLost",
+        "providerGenerationLost",
+        "sessionStopping",
+        "sessionStopped",
+        "sessionFaulted"
+      ]
+    },
+    "state": {
+      "enum": [
+        "starting",
+        "running",
+        "stopping",
+        "stopped",
+        "windowLost",
+        "faulted"
+      ]
+    },
+    "signals": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "initialCapture",
+          "focusChanged",
+          "propertyChanged",
+          "structureChanged",
+          "windowClosed",
+          "providerGenerationLost",
+          "manualRefresh"
+        ]
+      }
+    },
+    "snapshotId": {
+      "type": ["string", "null"]
+    },
+    "changes": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/changeSummary"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metrics": {
+      "$ref": "#/$defs/metrics"
+    },
+    "errorCode": {
+      "type": ["string", "null"]
+    },
+    "message": {
+      "type": ["string", "null"]
+    }
+  },
+  "$defs": {
+    "changeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "addedElements",
+        "removedElements",
+        "changedElements",
+        "focusChanged",
+        "windowChanged"
+      ],
+      "properties": {
+        "addedElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "removedElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changedElements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "focusChanged": {
+          "type": "boolean"
+        },
+        "windowChanged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signalsReceived",
+        "signalsCoalesced",
+        "signalsDropped",
+        "capturesAttempted",
+        "capturesSucceeded",
+        "capturesFailed",
+        "capturesTimedOut",
+        "consecutiveFailures",
+        "lastElementCount",
+        "lastSnapshotTruncated"
+      ],
+      "properties": {
+        "signalsReceived": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "signalsCoalesced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "signalsDropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capturesAttempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capturesSucceeded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capturesFailed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capturesTimedOut": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consecutiveFailures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastCaptureDurationMs": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "averageCaptureDurationMs": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "maximumCaptureDurationMs": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "lastElementCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastSnapshotTruncated": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

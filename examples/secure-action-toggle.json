@@ -1,0 +1,15 @@
+{
+  "action": {
+    "schemaVersion": "1.0",
+    "snapshotId": "snap_000000000000000000000000",
+    "elementId": "ui_000000000000000000000000",
+    "action": "toggle",
+    "value": "on",
+    "confirmed": true
+  },
+  "postcondition": {
+    "expectedToggleState": "on"
+  },
+  "approvalId": null,
+  "schemaVersion": "1.0"
+}

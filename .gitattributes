@@ -1,0 +1,26 @@
+* text=auto
+
+# Repository source and documentation use LF.
+*.cs text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.targets text eol=lf
+*.xaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Visual Studio solution files are conventionally CRLF on Windows.
+*.sln text eol=crlf
+
+# Common binary artifacts.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.nupkg binary
+*.snupkg binary

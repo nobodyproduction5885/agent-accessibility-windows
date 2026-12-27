@@ -1,0 +1,1 @@
+Environment.ExitCode = AuthorizationSelfTests.Run();

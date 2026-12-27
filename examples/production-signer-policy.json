@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "policyId": "agentaccess-production-1",
+  "generation": 1,
+  "publisherSubject": "CN=AgentAccess Production Example",
+  "allowedCertificateThumbprints": [
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  ],
+  "requiredEnhancedKeyUsageOids": [
+    "1.3.6.1.5.5.7.3.3"
+  ],
+  "allowedPublicKeyAlgorithms": [
+    "rsa"
+  ],
+  "allowedDigestAlgorithms": [
+    "sha256"
+  ],
+  "minimumRsaKeySizeBits": 2048,
+  "timestamp": {
+    "required": true,
+    "allowedAuthoritySubjects": [
+      "CN=AgentAccess Timestamp Authority Example"
+    ],
+    "allowedAuthorityThumbprints": [
+      "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    ],
+    "maximumFutureSkewSeconds": 300,
+    "maximumAgeDays": 3650
+  },
+  "revocation": {
+    "required": true,
+    "timeoutSeconds": 15,
+    "allowFreshCachedResult": false,
+    "maximumCacheAgeHours": 0,
+    "networkFailureBehavior": "failClosed"
+  },
+  "effectiveAtUtc": "2026-08-27T00:00:00Z",
+  "retiresAtUtc": null,
+  "previousPolicyIds": [],
+  "minimumProductVersion": "0.7.0-dev"
+}

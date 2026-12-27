@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.1",
+  "nativeWindowHandle": 123456,
+  "debounceMs": 150,
+  "captureTimeoutMs": 5000,
+  "journalCapacity": 1000,
+  "snapshotCapacity": 20,
+  "signalCapacity": 256,
+  "maxConsecutiveFailures": 5,
+  "maxDepth": 12,
+  "maxElements": 1200,
+  "maxValueLength": 4000
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/external-envelope.schema.json",
+  "title": "AgentAccess external client envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "requestId", "operation", "payload"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "enum": ["hello", "ready", "request", "response", "error", "goodbye"] },
+    "requestId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,64}$" },
+    "sessionId": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._:-]{1,80}$" },
+    "operation": {
+      "enum": [
+        "none", "serviceInfo", "gatewayHealth", "providerHealth", "windowsList",
+        "snapshotCaptureHandle", "snapshotCaptureMatch", "snapshotsList",
+        "snapshotLatest", "snapshotGet", "snapshotTree", "snapshotElement",
+        "elementSearch", "observationStart", "observationStatus",
+        "observationEvents", "observationRefresh", "observationStop",
+        "actionPreview", "actionExecute", "approvalGet"
+      ]
+    },
+    "payload": {},
+    "idempotencyKey": { "type": ["string", "null"], "minLength": 1, "maxLength": 200 },
+    "errorCode": { "type": ["string", "null"], "pattern": "^[A-Z0-9_]{1,96}$" },
+    "errorMessage": { "type": ["string", "null"], "maxLength": 512 },
+    "sentAtUtc": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "hello" } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "operation": { "const": "none" },
+          "sessionId": { "type": "null" },
+          "idempotencyKey": { "type": "null" },
+          "errorCode": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "ready" } }, "required": ["kind"] },
+      "then": {
+        "required": ["sessionId"],
+        "properties": {
+          "operation": { "const": "none" },
+          "sessionId": { "type": "string" },
+          "idempotencyKey": { "type": "null" },
+          "errorCode": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["request", "response"] } }, "required": ["kind"] },
+      "then": {
+        "required": ["sessionId"],
+        "properties": {
+          "operation": { "not": { "const": "none" } },
+          "sessionId": { "type": "string" },
+          "errorCode": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "error" } }, "required": ["kind"] },
+      "then": {
+        "required": ["errorCode"],
+        "oneOf": [
+          {
+            "properties": {
+              "operation": { "const": "none" },
+              "sessionId": { "type": "null" }
+            }
+          },
+          {
+            "required": ["sessionId"],
+            "properties": {
+              "operation": { "not": { "const": "none" } },
+              "sessionId": { "type": "string" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "goodbye" } }, "required": ["kind"] },
+      "then": {
+        "required": ["sessionId"],
+        "properties": {
+          "operation": { "const": "none" },
+          "sessionId": { "type": "string" },
+          "idempotencyKey": { "type": "null" },
+          "errorCode": { "type": "null" }
+        }
+      }
+    }
+  ]
+}

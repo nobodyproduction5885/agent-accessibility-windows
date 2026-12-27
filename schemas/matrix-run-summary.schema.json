@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.invalid/agentaccess/matrix-run-summary.schema.json",
+  "title": "AgentAccess matrix run summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "matrixRunId",
+    "matrixPlanId",
+    "sourceCommitSha",
+    "sourcePackageId",
+    "evaluationSchemaVersion",
+    "weightProfileId",
+    "recipeCatalogVersion",
+    "sufficiencyProfileId",
+    "attemptSetHash",
+    "startedAtUtc",
+    "completedAtUtc",
+    "applications",
+    "matrixPlanHash",
+    "sufficiencyProfileHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1"
+    },
+    "matrixRunId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "matrixPlanId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "sourceCommitSha": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{40}$"
+    },
+    "sourcePackageId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evaluationSchemaVersion": {
+      "const": "1.1"
+    },
+    "weightProfileId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "recipeCatalogVersion": {
+      "const": "1.0"
+    },
+    "sufficiencyProfileId": {
+      "$ref": "#/$defs/identifier"
+    },
+    "attemptSetHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "startedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "applications": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/applicationSummary"
+      }
+    },
+    "matrixPlanHash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "sufficiencyProfileHash": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,128}$"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,96}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "percent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    },
+    "dimension": {
+      "enum": [
+        "discoverability",
+        "structure",
+        "identity",
+        "stateValue",
+        "actionability",
+        "focusNavigation",
+        "relationships",
+        "observation",
+        "providerStability",
+        "privacySafety",
+        "transportEquivalence"
+      ]
+    },
+    "failure": {
+      "enum": [
+        "applicationUnavailable",
+        "activationDenied",
+        "activationFailed",
+        "activationTimedOut",
+        "existingTargetForbidden",
+        "windowUnavailable",
+        "windowAmbiguous",
+        "applicationIdentityUnavailable",
+        "evaluationFailed",
+        "evaluationTimedOut",
+        "cleanupFailed",
+        "fingerprintDrift",
+        "environmentBlocked"
+      ]
+    },
+    "findingCode": {
+      "enum": [
+        "missingAccessibleName",
+        "unknownRole",
+        "flatOrBrokenStructure",
+        "duplicateIdentity",
+        "unstableIdentity",
+        "missingStateEvidence",
+        "missingValueEvidence",
+        "interactiveWithoutAction",
+        "actionWithoutVerifiedResult",
+        "focusSemanticsMissing",
+        "relationshipSemanticsMissing",
+        "observationSilent",
+        "observationNoisyOrDropped",
+        "observationUnexpectedChange",
+        "actionOutcomeUnknown",
+        "actionUnexpectedlyDenied",
+        "providerFailure",
+        "providerTimeout",
+        "providerGenerationLost",
+        "truncatedEvidence",
+        "invalidBounds",
+        "customSurface",
+        "transportMismatch",
+        "transportPrivacyFailure",
+        "passwordValueExposed",
+        "semanticAdapterExhausted",
+        "evidenceInsufficient"
+      ]
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "minimum",
+        "median",
+        "maximum",
+        "range"
+      ],
+      "properties": {
+        "count": {
+          "$ref": "#/$defs/count"
+        },
+        "minimum": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "median": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "range": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "dimensionDistribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "score",
+        "coverage",
+        "confidence"
+      ],
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        },
+        "score": {
+          "$ref": "#/$defs/distribution"
+        },
+        "coverage": {
+          "$ref": "#/$defs/distribution"
+        },
+        "confidence": {
+          "$ref": "#/$defs/distribution"
+        }
+      }
+    },
+    "findingFrequency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "origin",
+        "maximumSeverity",
+        "attemptCount",
+        "evaluatedAttemptCount",
+        "persistent",
+        "intermittent"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/findingCode"
+        },
+        "origin": {
+          "enum": [
+            "application",
+            "agentAccess",
+            "environment",
+            "evidence"
+          ]
+        },
+        "maximumSeverity": {
+          "enum": [
+            "info",
+            "warning",
+            "error",
+            "critical"
+          ]
+        },
+        "attemptCount": {
+          "$ref": "#/$defs/count"
+        },
+        "evaluatedAttemptCount": {
+          "$ref": "#/$defs/count"
+        },
+        "persistent": {
+          "type": "boolean"
+        },
+        "intermittent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "priority",
+        "evidenceSufficient",
+        "requiresOwnerDecision",
+        "rationaleCode",
+        "persistentFindingCodes"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "insufficientEvidence",
+            "environmentalBlocker",
+            "noAdapter",
+            "agentAccessCorrection",
+            "applicationSemanticAdapter",
+            "legacyAccessibilityAdapter",
+            "unsupportedSurface",
+            "fallbackPerceptionCandidate"
+          ]
+        },
+        "priority": {
+          "$ref": "#/$defs/percent"
+        },
+        "evidenceSufficient": {
+          "type": "boolean"
+        },
+        "requiresOwnerDecision": {
+          "type": "boolean"
+        },
+        "rationaleCode": {
+          "$ref": "#/$defs/identifier"
+        },
+        "persistentFindingCodes": {
+          "type": "array",
+          "maxItems": 27,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/findingCode"
+          }
+        }
+      }
+    },
+    "applicationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "recipeId",
+        "applicationAlias",
+        "sufficiency",
+        "warmupAttempts",
+        "measuredAttempts",
+        "evaluatedAttempts",
+        "blockedAttempts",
+        "failedAttempts",
+        "cleanupFailures",
+        "stableApplicationFingerprint",
+        "fingerprintStable",
+        "score",
+        "coverage",
+        "confidence",
+        "dimensions",
+        "findings",
+        "failures",
+        "decision"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.1"
+        },
+        "recipeId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "applicationAlias": {
+          "$ref": "#/$defs/alias"
+        },
+        "sufficiency": {
+          "enum": [
+            "notEvaluated",
+            "insufficient",
+            "sufficient",
+            "blocked"
+          ]
+        },
+        "warmupAttempts": {
+          "$ref": "#/$defs/count"
+        },
+        "measuredAttempts": {
+          "$ref": "#/$defs/count"
+        },
+        "evaluatedAttempts": {
+          "$ref": "#/$defs/count"
+        },
+        "blockedAttempts": {
+          "$ref": "#/$defs/count"
+        },
+        "failedAttempts": {
+          "$ref": "#/$defs/count"
+        },
+        "cleanupFailures": {
+          "$ref": "#/$defs/count"
+        },
+        "stableApplicationFingerprint": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fingerprintStable": {
+          "type": "boolean"
+        },
+        "score": {
+          "$ref": "#/$defs/distribution"
+        },
+        "coverage": {
+          "$ref": "#/$defs/distribution"
+        },
+        "confidence": {
+          "$ref": "#/$defs/distribution"
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 11,
+          "maxItems": 11,
+          "items": {
+            "$ref": "#/$defs/dimensionDistribution"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/findingFrequency"
+          }
+        },
+        "failures": {
+          "type": "array",
+          "maxItems": 13,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/failure"
+          }
+        },
+        "decision": {
+          "$ref": "#/$defs/decision"
+        }
+      }
+    }
+  }
+}

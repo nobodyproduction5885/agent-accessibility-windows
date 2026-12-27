@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.1",
+  "sessionId": "obs_0123456789abcdef0123456789abcdef",
+  "requestedAfterSequence": 42,
+  "earliestAvailableSequence": 1,
+  "latestSequence": 42,
+  "nextAfterSequence": 42,
+  "cursorGap": false,
+  "events": []
+}

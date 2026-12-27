@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/ui-observation-start.schema.json",
+  "title": "AgentAccess UI observation start request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "nativeWindowHandle"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "nativeWindowHandle": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "debounceMs": {
+      "type": "integer",
+      "minimum": 25,
+      "maximum": 5000,
+      "default": 150
+    },
+    "captureTimeoutMs": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 60000,
+      "default": 5000
+    },
+    "journalCapacity": {
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 10000,
+      "default": 1000
+    },
+    "snapshotCapacity": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 500,
+      "default": 20
+    },
+    "signalCapacity": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 10000,
+      "default": 256
+    },
+    "maxConsecutiveFailures": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 5
+    },
+    "maxDepth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 40,
+      "default": 12
+    },
+    "maxElements": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 10000,
+      "default": 1200
+    },
+    "maxValueLength": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20000,
+      "default": 4000
+    }
+  }
+}

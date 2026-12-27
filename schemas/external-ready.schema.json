@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/external-ready.schema.json",
+  "title": "AgentAccess external gateway ready payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sessionId",
+    "clientId",
+    "bindingId",
+    "authorizationRevision",
+    "gatewayVersion",
+    "protocolVersion",
+    "maximumFrameBytes",
+    "maximumResponseBytes",
+    "requestTimeoutMs",
+    "actionsAvailable",
+    "expiresAtUtc",
+    "nonce"
+  ],
+  "properties": {
+    "sessionId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,80}$" },
+    "clientId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,80}$" },
+    "bindingId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,80}$" },
+    "authorizationRevision": { "type": "integer", "minimum": 0 },
+    "gatewayVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "protocolVersion": { "const": "1.0" },
+    "maximumFrameBytes": { "type": "integer", "minimum": 4096, "maximum": 4194304 },
+    "maximumResponseBytes": { "type": "integer", "minimum": 1024, "maximum": 2097152 },
+    "requestTimeoutMs": { "type": "integer", "minimum": 100, "maximum": 300000 },
+    "actionsAvailable": { "type": "boolean" },
+    "expiresAtUtc": { "type": "string", "format": "date-time" },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" }
+  }
+}

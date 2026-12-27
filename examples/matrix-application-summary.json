@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "1.1",
+  "recipeId": "sample-target-v1",
+  "applicationAlias": "sample-target",
+  "sufficiency": "sufficient",
+  "warmupAttempts": 0,
+  "measuredAttempts": 3,
+  "evaluatedAttempts": 3,
+  "blockedAttempts": 0,
+  "failedAttempts": 0,
+  "cleanupFailures": 0,
+  "stableApplicationFingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "fingerprintStable": true,
+  "score": {
+    "count": 3,
+    "minimum": 90,
+    "median": 90,
+    "maximum": 90,
+    "range": 0
+  },
+  "coverage": {
+    "count": 3,
+    "minimum": 100,
+    "median": 100,
+    "maximum": 100,
+    "range": 0
+  },
+  "confidence": {
+    "count": 3,
+    "minimum": 70,
+    "median": 70,
+    "maximum": 70,
+    "range": 0
+  },
+  "dimensions": [
+    {
+      "dimension": "discoverability",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "structure",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "identity",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "stateValue",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "actionability",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "focusNavigation",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "relationships",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "observation",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "providerStability",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "privacySafety",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    },
+    {
+      "dimension": "transportEquivalence",
+      "score": {
+        "count": 3,
+        "minimum": 90,
+        "median": 90,
+        "maximum": 90,
+        "range": 0
+      },
+      "coverage": {
+        "count": 3,
+        "minimum": 100,
+        "median": 100,
+        "maximum": 100,
+        "range": 0
+      },
+      "confidence": {
+        "count": 3,
+        "minimum": 70,
+        "median": 70,
+        "maximum": 70,
+        "range": 0
+      }
+    }
+  ],
+  "findings": [],
+  "failures": [],
+  "decision": {
+    "kind": "noAdapter",
+    "priority": 0,
+    "evidenceSufficient": true,
+    "requiresOwnerDecision": false,
+    "rationaleCode": "MATRIX_RECOMMENDATION_STABLE",
+    "persistentFindingCodes": []
+  }
+}

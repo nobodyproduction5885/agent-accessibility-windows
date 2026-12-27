@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Core/AgentAccess.Core.csproj" />
+    <ProjectReference Include="../AgentAccess.DeveloperView/AgentAccess.DeveloperView.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.Supervisor/AgentAccess.Provider.Supervisor.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.Worker/AgentAccess.Provider.Worker.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AgentAccess.Overlay.SelfTest" />
+  </ItemGroup>
+</Project>

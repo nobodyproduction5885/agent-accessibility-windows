@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Evaluation.Contracts/AgentAccess.Evaluation.Contracts.csproj" />
+    <ProjectReference Include="../AgentAccess.Evaluation/AgentAccess.Evaluation.csproj" />
+    <ProjectReference Include="../AgentAccess.Evaluation.Matrix/AgentAccess.Evaluation.Matrix.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AgentAccess.Evaluation.Cli" />
+    <InternalsVisibleTo Include="AgentAccess.Evaluation.Matrix.Windows.SelfTest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AgentAccess.External.Server.SelfTest" />
+  </ItemGroup>
+</Project>

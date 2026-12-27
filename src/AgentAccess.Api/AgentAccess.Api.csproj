@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Core/AgentAccess.Core.csproj" />
+    <ProjectReference Include="../AgentAccess.State/AgentAccess.State.csproj" />
+    <ProjectReference Include="../AgentAccess.Policy/AgentAccess.Policy.csproj" />
+    <ProjectReference Include="../AgentAccess.Windows/AgentAccess.Windows.csproj" />
+    <ProjectReference Include="../AgentAccess.Observation/AgentAccess.Observation.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.Supervisor/AgentAccess.Provider.Supervisor.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.Worker/AgentAccess.Provider.Worker.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

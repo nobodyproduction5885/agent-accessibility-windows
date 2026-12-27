@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.1",
+  "matrixRunId": "matrix-run",
+  "attemptId": "sample-target-attempt-1",
+  "recipeId": "sample-target-v1",
+  "applicationAlias": "sample-target",
+  "attemptNumber": 1,
+  "warmup": false,
+  "status": "evaluated",
+  "finalStage": "completed",
+  "startedAtUtc": "2026-08-31T00:01:00+00:00",
+  "completedAtUtc": "2026-08-31T00:01:01+00:00",
+  "attachedToExisting": false,
+  "ownedTarget": true,
+  "cleanupSucceeded": true,
+  "evaluationRunId": "sample-target-evaluation-1",
+  "application": {
+    "schemaVersion": "1.1",
+    "weightProfileId": "agentaccess-semantic-score-1",
+    "applicationAlias": "sample-target",
+    "applicationFingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "collectionStatus": "evaluated",
+    "applicationVersionClass": "test-version",
+    "environmentClass": "test-environment",
+    "limitations": [],
+    "status": "evaluated",
+    "score": 90,
+    "coverage": 100,
+    "confidence": 70,
+    "hasCriticalFinding": false,
+    "scenarioIds": [
+      "sample-target-scenario"
+    ],
+    "dimensions": [
+      {
+        "dimension": "discoverability",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 14,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "structure",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 10,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "identity",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 10,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "stateValue",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 10,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "actionability",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 14,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "focusNavigation",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 8,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "relationships",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 6,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "observation",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 12,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "providerStability",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 8,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "privacySafety",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 6,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      },
+      {
+        "dimension": "transportEquivalence",
+        "status": "evaluated",
+        "score": 90,
+        "coverage": 100,
+        "confidence": 70,
+        "weight": 2,
+        "eligibleUnits": 100,
+        "passedUnits": 90,
+        "evidenceCode": "MATRIX_TEST_EVIDENCE"
+      }
+    ],
+    "findings": []
+  },
+  "recommendation": {
+    "recommendationId": "55312cc06047eb1245f04463f63e6d819432658b2fe99d1425682362d325bce1",
+    "applicationAlias": "sample-target",
+    "kind": "none",
+    "priority": 0,
+    "expectedScoreImpact": null,
+    "requiresOwnerDecision": false,
+    "findingCodes": []
+  },
+  "failures": [],
+  "durationMs": 1000
+}

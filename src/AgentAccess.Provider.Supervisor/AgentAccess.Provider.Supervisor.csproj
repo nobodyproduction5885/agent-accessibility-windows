@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.Core/AgentAccess.Core.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.Protocol/AgentAccess.Provider.Protocol.csproj" />
+    <ProjectReference Include="../AgentAccess.Provider.Client/AgentAccess.Provider.Client.csproj" />
+    <Compile Include="../AgentAccess.Windows/KillOnCloseProcessJob.cs"
+             Link="Windows/KillOnCloseProcessJob.cs" />
+  </ItemGroup>
+</Project>

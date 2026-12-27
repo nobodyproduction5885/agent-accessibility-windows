@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/manifest-signature.schema.json",
+  "title": "AgentAccess detached manifest signature",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "policyId", "manifestSha256", "algorithm", "signerCertificateBase64", "signatureBase64", "signedAtUtc"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "policyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._-]+$" },
+    "manifestSha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+    "algorithm": { "const": "rsaSha256" },
+    "signerCertificateBase64": { "type": "string", "minLength": 1, "maxLength": 131072 },
+    "signatureBase64": { "type": "string", "minLength": 1, "maxLength": 32768 },
+    "signedAtUtc": { "type": "string", "format": "date-time" },
+    "timestampTokenBase64": { "type": ["string", "null"], "minLength": 4, "maxLength": 5592408 }
+  }
+}

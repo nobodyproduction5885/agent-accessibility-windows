@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/agentaccess/schemas/production-signer-policy-envelope.schema.json",
+  "title": "AgentAccess authenticated production signer policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "authorityId",
+    "policy",
+    "algorithm",
+    "authorityCertificateBase64",
+    "signatureBase64",
+    "signedAtUtc"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "authorityId": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+    "policy": { "$ref": "production-signer-policy.schema.json" },
+    "algorithm": { "const": "rsaSha256" },
+    "authorityCertificateBase64": { "type": "string", "minLength": 4, "maxLength": 174764 },
+    "signatureBase64": { "type": "string", "minLength": 4, "maxLength": 43692 },
+    "signedAtUtc": { "type": "string", "format": "date-time" }
+  }
+}

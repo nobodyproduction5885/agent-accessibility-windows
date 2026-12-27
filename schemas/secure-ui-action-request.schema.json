@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentaccess.local/schemas/secure-ui-action-request.schema.json",
+  "title": "AgentAccess secure action envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action",
+    "schemaVersion"
+  ],
+  "properties": {
+    "action": {
+      "$ref": "ui-action-request.schema.json"
+    },
+    "approvalId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^approval_[0-9a-f]{32}$"
+    },
+    "postcondition": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "expectedValue": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 4096
+        },
+        "expectedToggleState": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "off",
+            "on",
+            "indeterminate",
+            null
+          ]
+        },
+        "expectedSelected": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "expectedExpandCollapseState": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "collapsed",
+            "expanded",
+            "partiallyExpanded",
+            "leafNode",
+            null
+          ]
+        },
+        "expectedFocused": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "expectedRangeValue": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rangeTolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      }
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  }
+}

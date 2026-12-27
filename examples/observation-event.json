@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.1",
+  "sequence": 43,
+  "sessionId": "obs_0123456789abcdef0123456789abcdef",
+  "occurredAtUtc": "2026-08-08T00:00:00Z",
+  "kind": "snapshotCaptured",
+  "state": "running",
+  "signals": [
+    "propertyChanged",
+    "focusChanged"
+  ],
+  "snapshotId": "snap_example",
+  "changes": {
+    "addedElements": 0,
+    "removedElements": 0,
+    "changedElements": 2,
+    "focusChanged": true,
+    "windowChanged": false
+  },
+  "metrics": {
+    "signalsReceived": 7,
+    "signalsCoalesced": 5,
+    "signalsDropped": 0,
+    "capturesAttempted": 3,
+    "capturesSucceeded": 3,
+    "capturesFailed": 0,
+    "capturesTimedOut": 0,
+    "consecutiveFailures": 0,
+    "lastCaptureDurationMs": 21.4,
+    "averageCaptureDurationMs": 24.1,
+    "maximumCaptureDurationMs": 29.7,
+    "lastElementCount": 64,
+    "lastSnapshotTruncated": false
+  },
+  "errorCode": null,
+  "message": null
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "request",
+  "requestId": "capture-example-1",
+  "generation": 1,
+  "operation": "captureWindow",
+  "payload": {
+    "nativeWindowHandle": 123456,
+    "publishActionRegistry": true,
+    "maxDepth": 12,
+    "maxElements": 1200,
+    "maxValueLength": 4000
+  },
+  "nonce": null,
+  "errorCode": null,
+  "errorMessage": null,
+  "sentAtUtc": "2026-08-16T00:00:00Z"
+}

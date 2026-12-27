@@ -1,0 +1,16 @@
+{
+  "clientId": "client_00000000000000000000000000000000",
+  "effect": "allow",
+  "capabilities": "actionPreview, actionExecute",
+  "scope": {
+    "processNames": [
+      "AgentAccess.SampleTarget"
+    ],
+    "automationIds": [
+      "*"
+    ]
+  },
+  "approvalRequirement": "sensitive",
+  "description": "Synthetic action access with operator approval for sensitive actions.",
+  "schemaVersion": "1.0"
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentAccess.ControlCenter/AgentAccess.ControlCenter.csproj" />
+    <ProjectReference Include="../AgentAccess.Credentials/AgentAccess.Credentials.csproj" />
+    <ProjectReference Include="../AgentAccess.Installation.Contracts/AgentAccess.Installation.Contracts.csproj" />
+    <ProjectReference Include="../AgentAccess.Installation/AgentAccess.Installation.csproj" />
+    <ProjectReference Include="../AgentAccess.Installation.Windows/AgentAccess.Installation.Windows.csproj" />
+    <ProjectReference Include="../AgentAccess.Onboarding/AgentAccess.Onboarding.csproj" />
+  </ItemGroup>
+</Project>
