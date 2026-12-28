@@ -15,3 +15,7 @@ Run `python scripts/check-public-source.py` with Python 3.10 or later for an off
 ## Reporting results
 
 Record the commit, operating system, tool versions, exact command and observed output. Distinguish source checks from interactive use, installation and release qualification. Mark checks that require unavailable inputs as unverified.
+
+## Local review
+
+See [local validation](PUBLIC_CI_SPEC.md), [Windows compatibility](SUPPORTED_WINDOWS_POLICY.md), [privacy](PRIVACY.md), [release operations](RELEASE_OPERATIONS.md) and [verification](RELEASE_VERIFICATION.md).

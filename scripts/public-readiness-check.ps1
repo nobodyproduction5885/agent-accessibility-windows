@@ -27,7 +27,7 @@ $combined = ($required | ForEach-Object {
 }) -join "`n"
 
 foreach ($requiredText in @(
-    'No license has been selected',
+    'private, personal, noncommercial evaluation',
     'private',
     'production',
     'vulnerability',
@@ -54,15 +54,20 @@ foreach ($forbidden in @(
 $workflowRoot = Join-Path $root '.github\workflows'
 if (Test-Path -LiteralPath $workflowRoot) {
     if (@(Get-ChildItem -LiteralPath $workflowRoot -File -Recurse).Count -gt 0) {
-        throw 'Hosted workflow files are not authorized while the repository remains private.'
+        throw 'Hosted workflow files are not authorized under the local validation policy.'
     }
 }
 
 $licenseFiles = @(
     Get-ChildItem -LiteralPath $root -File -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -match '^(LICENSE|COPYING)(\..*)?$' })
-if ($licenseFiles.Count -ne 0) {
-    throw 'A license file exists without the required explicit owner decision.'
+if ($licenseFiles.Count -ne 1 -or $licenseFiles[0].Name -cne 'LICENSE') {
+    throw 'Expected the single root LICENSE for the public source edition.'
 }
 
-Write-Host 'PASS public repository contracts remain preparatory, private, and nonproduction'
+$terms = Get-Content -LiteralPath $licenseFiles[0].FullName -Raw
+if (-not $terms.StartsWith('Source-available evaluation terms') -or
+    -not $terms.Contains('personal, noncommercial use')) {
+    throw 'Reconcile the evaluation license and public documentation before continuing.'
+}
+Write-Host 'PASS public source documentation and local validation policy. Release qualification remains separate.'
