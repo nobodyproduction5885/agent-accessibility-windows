@@ -20,6 +20,8 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
+GitHub Actions checks the public documentation and builds the Windows solution. See the [CI scope](docs/PUBLIC_CI_SPEC.md) for the limits of hosted testing.
+
 Use the .NET SDK specified in [global.json](global.json) on Windows. Start in a clean checkout at the repository root.
 
 ```sh
