@@ -35,7 +35,7 @@ foreach ($requiredText in @(
     'owner',
     'No product telemetry is authorized',
     'No public AgentAccess release exists',
-    'No `.github/workflows` file may be added')) {
+    'The read-only workflow runs on pull requests and pushes to main')) {
     if (-not $combined.Contains($requiredText, [StringComparison]::OrdinalIgnoreCase)) {
         throw "Public-readiness documentation is missing required boundary text: $requiredText"
     }
@@ -52,10 +52,15 @@ foreach ($forbidden in @(
 }
 
 $workflowRoot = Join-Path $root '.github\workflows'
-if (Test-Path -LiteralPath $workflowRoot) {
-    if (@(Get-ChildItem -LiteralPath $workflowRoot -File -Recurse).Count -gt 0) {
-        throw 'Hosted workflow files are not authorized under the local validation policy.'
-    }
+$entries = @(Get-ChildItem -LiteralPath $workflowRoot -Force)
+if ($entries.Count -ne 1 -or $entries[0].Name -cne 'public-source.yml' -or
+    $entries[0].PSIsContainer -or $entries[0].LinkType) {
+    throw 'Only the reviewed public source workflow is permitted.'
+}
+$source = [IO.File]::ReadAllText($entries[0].FullName).Replace([string][char]13 + [char]10, [string][char]10)
+$hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($source)))
+if ($hash -ne '9213332895da7416da1045cf6010aeec6314a9d90d1467abf5aca2318208272e') {
+    throw 'Review workflow changes and update the approved SHA-256 digest.'
 }
 
 $licenseFiles = @(
@@ -70,4 +75,4 @@ if (-not $terms.StartsWith('Source-available evaluation terms') -or
     -not $terms.Contains('personal, noncommercial use')) {
     throw 'Reconcile the evaluation license and public documentation before continuing.'
 }
-Write-Host 'PASS public source documentation and local validation policy. Release qualification remains separate.'
+Write-Host 'PASS public source documentation and workflow policy. Release qualification remains separate.'
