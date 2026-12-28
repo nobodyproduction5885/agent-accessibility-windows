@@ -1,6 +1,6 @@
 # Third-party notices
 
-This private source tree references third-party packages that retain their own licenses.
+This public source tree references third-party packages that retain their own licenses.
 
 ## Interop.UIAutomationClient
 

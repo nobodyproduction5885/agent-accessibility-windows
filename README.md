@@ -1,24 +1,35 @@
 # AgentAccess
 
-Inspect native Windows controls and expose accessibility actions through a local runtime.
+**Developer tool** · Source under review
 
-## Source overview
+Inspect native Windows controls and review proposed accessibility actions through a local runtime.
 
-The workspace includes `src/`, `schemas/`, `examples/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](THIRD_PARTY_NOTICES.md)
 
-See `global.json` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`AgentAccess.sln`](AgentAccess.sln).
 
-## Local data
+Inspect the ApprovalDesk and sample target projects. Build the solution with the SDK feature band in global.json. Start with inspection only and confirm the target process before any interaction.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+Use a disposable target for an initial inspection. Native control actions require a separate approval and focus check.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Build the .NET project in Release configuration with dotnet build -c Release.
+## Check the source
+
+Use the .NET SDK specified in [global.json](global.json) on Windows. Start in a clean checkout at the repository root.
+
+```sh
+dotnet build AgentAccess.sln -c Release
+```
+
+Keep the sample target separate from applications with real data.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
